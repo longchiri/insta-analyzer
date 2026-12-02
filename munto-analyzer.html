@@ -515,6 +515,18 @@
         <input type="number" id="t-activity" data-req="1" placeholder="예: 3" min="0"/>
       </div>
       <div class="form-group">
+        <label>마지막 대화가 언제였나요? <span style="color:#ff4628;font-size:0.72rem;font-weight:800;">★ 노출 핵심 · 선택</span>
+          <span class="info-wrap">
+            <button class="info-btn munto-ib" onclick="toggleTip(this)">ⓘ</button>
+            <span class="info-tooltip munto-tt"><span class="tooltip-where-munto">📍 문토 앱 → 내 클럽 → 대화 탭 → 가장 최근 메시지 시각</span>실측(12/2 클럽 731개): 클럽 목록은 사실상 "최근 대화 순"이에요(상관 0.995). 상위 10%는 17시간 이내, 상위 50%는 19일 이내.</span>
+          </span>
+        </label>
+        <div style="display:flex;gap:8px;">
+          <input type="number" id="t-lasttalk" placeholder="예: 5" min="0" style="flex:1;min-width:0;"/>
+          <select id="t-lasttalk-unit" style="width:96px;flex:none;"><option value="h">시간 전</option><option value="d">일 전</option></select>
+        </div>
+      </div>
+      <div class="form-group">
         <label>액티비티 평균 참여율 (%)
           <span class="info-wrap">
             <button class="info-btn munto-ib" onclick="toggleTip(this)">ⓘ</button>
@@ -671,6 +683,7 @@
         <div class="score-grade munto-grade" id="t-scoreGrade">—</div>
         <div class="score-label" id="t-scoreLabel">—</div>
       </div>
+      <div class="rule-of-thumb-note" style="margin-top:8px;font-size:0.74rem;color:#7a7a7a;line-height:1.6;word-break:keep-all;">ℹ️ 최신성(38%)만 실측 근거가 있어요(클럽 목록 ≈ 최근 대화 순). "마지막 대화"를 입력하면 더 정확해요. SEO·신뢰도·전환·매력도 등 나머지 배점은 경험칙(데이터 검증 전)이에요.</div>
       <div class="sub-score-grid">
         <div class="sub-item munto-si"><div class="sv" id="t-s1">—</div><div class="sn">SEO 점수</div><div class="sm">제목·소개·사진</div></div>
         <div class="sub-item munto-si"><div class="sv" id="t-s2">—</div><div class="sn">활성도 점수</div><div class="sm">액티비티·콘텐츠</div></div>
@@ -708,21 +721,21 @@
     <!-- 🎯 알고리즘 게이지 (문토) -->
     <div class="result-card munto-res" data-part="overview">
       <h2>🎯 알고리즘 노출 예측</h2>
-      <div class="algo-gauge-ttl"><span>문토 알고리즘 상위 노출 예측</span><span id="t-gauge-pct" style="color:#ff4628;font-weight:900;font-size:1rem;">—%</span></div>
+      <div class="algo-gauge-ttl"><span>문토 점수 단계 <small style="font-weight:400;color:#888;">(점수 구간 · 실제 노출 백분위 아님)</small></span><span id="t-gauge-pct" style="color:#ff4628;font-weight:900;font-size:1rem;">—%</span></div>
       <div class="algo-gauge-bar"><div class="algo-gauge-fill munto-g" id="t-gauge-fill"></div></div>
       <div class="algo-tiers">
-        <div class="algo-tier" id="t-at0"><div class="at-now">현재</div><div class="at-num">하위 30%</div><div class="at-lbl">씨앗 단계<br>0~34점</div></div>
-        <div class="algo-tier" id="t-at1"><div class="at-now">현재</div><div class="at-num">상위 50%</div><div class="at-lbl">새싹 단계<br>35~54점</div></div>
-        <div class="algo-tier" id="t-at2"><div class="at-now">현재</div><div class="at-num">상위 25%</div><div class="at-lbl">성장 단계<br>55~74점</div></div>
-        <div class="algo-tier" id="t-at3"><div class="at-now">현재</div><div class="at-num">상위 10%</div><div class="at-lbl">프리미엄<br>75점+</div></div>
+        <div class="algo-tier" id="t-at0"><div class="at-now">현재</div><div class="at-num">1단계</div><div class="at-lbl">씨앗 단계<br>0~34점</div></div>
+        <div class="algo-tier" id="t-at1"><div class="at-now">현재</div><div class="at-num">2단계</div><div class="at-lbl">새싹 단계<br>35~54점</div></div>
+        <div class="algo-tier" id="t-at2"><div class="at-now">현재</div><div class="at-num">3단계</div><div class="at-lbl">성장 단계<br>55~74점</div></div>
+        <div class="algo-tier" id="t-at3"><div class="at-now">현재</div><div class="at-num">4단계</div><div class="at-lbl">프리미엄<br>75점+</div></div>
       </div>
     </div>
 
     <div class="result-card munto-res" data-part="overview">
       <h2>📐 문토 노출 공식</h2>
       <div class="formula-box munto-fb">
-        <div class="formula-text">노출 점수 = SEO(20%) + 활성도(20%) + 신뢰도(20%) + 전환율(15%) + 매력도(15%) + LTV(10%)</div>
-        <div class="formula-sub">고후기·감성비주얼·호스트브랜딩 클럽 우선 추천</div>
+        <div class="formula-text">노출 점수 = 최신성(38%) + SEO(14%) + 신뢰도(13%) + 활성도(12%) + 전환율(11%) + 매력도(7%) + LTV(5%)</div>
+        <div class="formula-sub">최신성은 실측 근거(클럽 목록 ≈ 최근 대화 순)예요 — "마지막 대화"를 입력하면 그 값으로, 비우면 월 액티비티 횟수로 계산해요. 나머지 배점은 경험칙(데이터 검증 전)이에요.</div>
       </div>
     </div>
 
@@ -881,7 +894,7 @@ function grade(total, platform) {
   const grades = platform === 'moim'
     ? ['🏆 추천 TOP 모임','🥈 상위 노출','🥉 평균 이상','📌 평균','⚠️ 노출 부족']
     : ['🏆 추천 클럽 배지','🥈 상위 노출','🥉 평균 이상','📌 평균','⚠️ 노출 부족'];
-  const labels = ['상위 5% — 알고리즘이 적극 추천 중이에요','상위 20% — 조금만 더 최적화하면 탑레벨이에요','상위 40% — 활성도와 SEO를 높이면 도약해요','개선 포인트가 여러 곳 있어요 — 로드맵을 따라가세요','알고리즘이 잘 추천하지 않는 상태예요 — 지금 바로 개선하세요'];
+  const labels = ['85점 이상 — 이 분석기에서 가장 높은 점수대예요','70점대 — 조금만 더 최적화하면 최상위 점수대예요','55점 이상 — 활성도와 SEO를 높이면 도약해요','개선 포인트가 여러 곳 있어요 — 로드맵을 따라가세요','알고리즘이 잘 추천하지 않는 상태예요 — 지금 바로 개선하세요'];
   const i = total >= 85 ? 0 : total >= 70 ? 1 : total >= 55 ? 2 : total >= 40 ? 3 : 4;
   return { g: grades[i], l: labels[i] };
 }
@@ -964,8 +977,14 @@ const MUNTO_BENCH = {
   '_ALL':  {n:729, top:60,  p30:34,  med:18, r1n:'',                          r1m:0,   r1r:''}
 };
 const MUNTO_CMAP = {'사진':'사진','독서':'독서','미술':'드로잉','아트':'드로잉','공예':'드로잉'};
-// 전역 노출순위 ↔ 최근대화 경과 (실측, Spearman 1.000)
-const MUNTO_RECENCY = '상위 10% = 최근 대화 15시간 이내 · 상위 35% = 12일 이내 · 상위 50% = 30일 이내 · 하위권 = 51일+';
+// 전역 노출순위 ↔ 최근대화 경과 (2026-12-02 클럽 731개 실측, Spearman 0.995)
+//  노출순위 백분위 경계에서의 '마지막 대화 경과' 값: 10%=17시간, 35%=168시간(7일), 50%=456시간(19일), 75%=1,440시간(60일)
+const MUNTO_TALK_CUTS_H = [17, 168, 456, 1440];
+const MUNTO_RECENCY = '상위 10% = 최근 대화 17시간 이내 · 상위 35% = 7일 이내 · 상위 50% = 19일 이내 · 하위 25% = 60일+ (12/2 클럽 731개 실측)';
+// 마지막 대화 경과(시간) → 최신성 점수. 위 노출 백분위 구간을 그대로 점수로 옮긴 것(10%→100 · 35%→75 · 50%→55 · 75%→30 · 그 밖→10)
+function muntoTalkRec(h){ const c=MUNTO_TALK_CUTS_H; return h<=c[0]?100 : h<=c[1]?75 : h<=c[2]?55 : h<=c[3]?30 : 10; }
+function muntoTalkTier(h){ const c=MUNTO_TALK_CUTS_H; return h<=c[0]?4 : h<=c[1]?3 : h<=c[2]?2 : 1; }
+function muntoTalkStr(h){ return h<24 ? (Math.round(h)+'시간 전') : (Math.round(h/24)+'일 전'); }
 
 // ── 문토 노출진단 (실측: 최근 대화 활동 상관 0.998 > 피드 > 멤버 > 참여율) ──
 // ── 문토 클럽 신규 부스트 진단 (콜드스타트) ──
@@ -989,35 +1008,37 @@ function renderMuntoBoost(stage) {
     +'<div style="font-size:0.83rem;color:#555;line-height:1.7;">'+sub+'</div></div>';
 }
 
-function renderMuntoRankDiag(activity, content, members, attend) {
+function renderMuntoRankDiag(activity, content, members, attend, lastTalkH) {
+  const hasTalk = typeof lastTalkH==='number' && lastTalkH>=0;
   const card=document.getElementById('t-rankdiag-card');
   const el=document.getElementById('t-rankdiag-body');
   if(!card||!el) return;
   const hi=(v,t)=>v>=t[0]?4:v>=t[1]?3:v>=t[2]?2:1;
   const F=[
-    {n:'최근 대화·활동 (최신성)',i:'⏱️',w:0.60,tier:hi(activity,[4,2,1]),val:activity+'회/월',
-     refs:'오늘 대화=상위 · 며칠 조용하면 급락 (노출 거의 전부)',
-     act:'매일 대화·소셜링으로 최신성을 유지하세요. 문토 클럽 노출은 "마지막 대화 시각"이 순위를 거의 100% 결정해요(실측 상관 0.998, 2회 재현) — 상위15%는 대화 0.1~0.7일 전, 하위는 5일+ 전. 🚪 핵심: 메인 피드에 노출되는 ~226개 클럽은 100%가 "최근 대화 있음"이에요. 대화가 끊기면 메인 피드에서 아예 빠져 카테고리 탐색에서만 보여요. 즉 최근 대화가 노출의 "관문"이고, 그 안에서 최신일수록 위입니다.'},
+    {n:hasTalk?'마지막 대화 (최신성)':'월 액티비티 (최신성 대신 참고)',i:'⏱️',w:0.60,
+     tier:hasTalk?muntoTalkTier(lastTalkH):hi(activity,[4,2,1]),val:hasTalk?muntoTalkStr(lastTalkH):activity+'회/월',
+     refs:hasTalk?'실측 노출 백분위 — 상위 10% 17시간 · 35% 7일 · 50% 19일 이내':'"마지막 대화"를 입력하면 실제 정렬 기준으로 진단해요 (지금은 월 활동 횟수로 대신 추정)',
+     act:'매일 대화·소셜링으로 최신성을 유지하세요. 문토 클럽 노출은 "마지막 대화 시각"이 순위를 거의 100% 결정해요(실측 상관 0.998, 2회 재현) — 12/2 클럽 731개 기준 노출 상위 10%는 마지막 대화 17시간 이내, 상위 50%는 19일 이내예요. 🚪 핵심: 메인 피드에 노출되는 ~226개 클럽은 100%가 "최근 대화 있음"이에요. 대화가 끊기면 메인 피드에서 아예 빠져 카테고리 탐색에서만 보여요. 즉 최근 대화가 노출의 "관문"이고, 그 안에서 최신일수록 위입니다.'},
     {n:'피드(콘텐츠)',i:'📝',w:0.20,tier:hi(content,[8,4,2]),val:content+'개/월',
-     refs:'상위10% 8개 · 상위30% 4개 · 중위 2개',
+     refs:'기준(경험칙) 8개 · 4개 · 2개 — 데이터 검증 전',
      act:'주 2회 이상 피드 글(공지·후기·사진)로 클럽이 살아있다는 신호를 주세요.'},
     {n:'멤버 수 (노출과 거의 무관)',i:'👥',w:0.05,tier:hi(members,[90,40,20]),val:members+'명',
      refs:'참고용 — 노출엔 거의 영향 없음',
      act:'멤버수는 노출에 거의 영향 없어요 — 문토 클럽은 "최근 대화"가 전부. 멤버는 활동의 결과일 뿐이니 대화 유지에 집중하세요.'},
     {n:'참여율',i:'🙋',w:0.15,tier:hi(attend,[60,40,20]),val:attend+'%',
-     refs:'상위10% 60% · 상위30% 40% · 중위 20%',
+     refs:'기준(경험칙) 60% · 40% · 20% — 데이터 검증 전',
      act:'전날 리마인드 + 소수 확정 인원제로 노쇼를 줄여 참여율을 끌어올리세요.'},
   ];
-  muntoDiagRender(card, el, F, '클럽 729·소셜링 1,220개');
+  muntoDiagRender(card, el, F, '클럽 731개(12/2)');
 }
 
 function muntoDiagRender(card, el, F, basis){
-  const T={4:{l:'상위 10%',c:'#16a34a',b:'#f0fdf4'},3:{l:'상위 30%',c:'#22c55e',b:'#f0fdf4'},2:{l:'중위',c:'#f59e0b',b:'#fffbeb'},1:{l:'하위',c:'#ef4444',b:'#fef2f2'}};
+  const T={4:{l:'강세',c:'#16a34a',b:'#f0fdf4'},3:{l:'양호',c:'#22c55e',b:'#f0fdf4'},2:{l:'보통',c:'#f59e0b',b:'#fffbeb'},1:{l:'약세',c:'#ef4444',b:'#fef2f2'}}; // 단계 라벨 — 피드·참여율 컷은 경험칙이라 백분위로 부르지 않음
   const act=F.filter(f=>!f.skip), ws=act.reduce((s,f)=>s+f.w,0);
   const score=act.reduce((s,f)=>s+f.tier*f.w,0)/ws;
   let g;
-  if(score>=3.5)g={l:'🏆 상위 10% 노출 경쟁력',c:'#16a34a',d:'알고리즘이 적극 노출할 조건을 갖췄어요. 지금 페이스를 유지하세요.'};
-  else if(score>=2.7)g={l:'🥈 상위 30% 수준',c:'#22c55e',d:'경쟁력은 있어요. 약한 항목 1~2개만 보강하면 상위권 진입이 가능해요.'};
+  if(score>=3.5)g={l:'🏆 노출 경쟁력 강함',c:'#16a34a',d:'알고리즘이 적극 노출할 조건을 갖췄어요. 지금 페이스를 유지하세요.'};
+  else if(score>=2.7)g={l:'🥈 노출 경쟁력 양호',c:'#22c55e',d:'경쟁력은 있어요. 약한 항목 1~2개만 보강하면 상위권 진입이 가능해요.'};
   else if(score>=1.8)g={l:'📌 중위권',c:'#f59e0b',d:'노출이 제한적이에요. 아래 보강 포인트부터 실행하면 빠르게 올라가요.'};
   else g={l:'⚠️ 노출 부족',c:'#ef4444',d:'지금은 거의 노출되지 않는 상태예요. 활동 살리기가 1순위예요.'};
   const strong=act.filter(f=>f.tier>=3), weak=act.filter(f=>f.tier<=2).sort((a,b)=>b.w-a.w);
@@ -1031,19 +1052,22 @@ function muntoDiagRender(card, el, F, basis){
     +'<div style="margin-top:14px;padding:10px 12px;background:#faf5ff;border:1px solid #e9d5ff;border-radius:10px;font-size:0.78rem;color:#7c3aed;line-height:1.7;">📋 <strong>문토 공식 가이드</strong>: "주기적으로 소셜링을 열어 클럽을 활발하게 유지하라"고 안내하고, 활발한 클럽을 배너·푸시로 밀어줘요. → 우리 실측에서도 <strong>클럽 노출순위는 "마지막 대화 시각"과 거의 1:1(상관 0.998)</strong>로, 공식이 강조하는 "활발함 유지"가 곧 최신성이라는 걸 데이터로 확인했어요.</div>';
 }
 
-function renderMuntoTiers(activity, content, members, attend) {
+function renderMuntoTiers(activity, content, members, attend, lastTalkH) {
+  const hasTalk = typeof lastTalkH==='number' && lastTalkH>=0;
   const card = document.getElementById('t-tier-card');
   const el   = document.getElementById('t-tier-body');
   if (!card || !el) return;
   // 실측 티어 프로필 (2026.10 문토 클럽 — 노출순위 상/중/하 3등분 중앙값)
   const T = [
-    {k:'🥇 상위', talk:'오늘 (0.2일 전)', soc:44, feed:8, mem:42, c:'#16a34a', bg:'#f0fdf4'},
-    {k:'🥈 중간', talk:'1일 전',          soc:15, feed:4, mem:27, c:'#d97706', bg:'#fffbeb'},
-    {k:'🥉 하위', talk:'4일+ 전',         soc:10, feed:2, mem:21, c:'#dc2626', bg:'#fef2f2'},
+    // talk(최근대화)만 2026-12-02 클럽 731개 3등분 중앙값으로 갱신(1일·19일·90일). 소셜링·피드·멤버는 10월 값 그대로.
+    {k:'🥇 상위', talk:'1일 전',  soc:44, feed:8, mem:42, c:'#16a34a', bg:'#f0fdf4'},
+    {k:'🥈 중간', talk:'19일 전', soc:15, feed:4, mem:27, c:'#d97706', bg:'#fffbeb'},
+    {k:'🥉 하위', talk:'90일 전', soc:10, feed:2, mem:21, c:'#dc2626', bg:'#fef2f2'},
   ];
   const tierOf = (v, hi, mid) => (v >= hi ? 0 : v >= mid ? 1 : 2);
   const names = ['상위', '중간', '하위'];
-  const tA = tierOf(activity, 4, 2);     // 대화·활동(회/월) — 드라이버
+  // 대화 최신성 — '마지막 대화'를 입력했으면 그 값(3등분 중앙값 1일·19일 기준), 아니면 월 활동 횟수로 대신 추정
+  const tA = hasTalk ? (lastTalkH <= 24 ? 0 : lastTalkH <= 19*24 ? 1 : 2) : tierOf(activity, 4, 2);
   const tF = tierOf(content, 8, 4);      // 피드
   const tM = tierOf(members, 42, 27);    // 멤버(영향 작음)
   const myIdx = Math.round(tA * 0.65 + tF * 0.25 + tM * 0.10);
@@ -1064,7 +1088,7 @@ function renderMuntoTiers(activity, content, members, attend) {
     gap = '✅ 이미 상위 티어예요! 매일 대화·소셜링으로 이 페이스를 유지하세요.';
   } else {
     const need = [];
-    if (tA > 0) need.push('<b>대화·활동</b>을 늘리세요 (지금 ' + activity + '회/월 → 상위는 거의 매일 대화)');
+    if (tA > 0) need.push('<b>대화·활동</b>을 늘리세요 (지금 ' + (hasTalk ? '마지막 대화 '+muntoTalkStr(lastTalkH) : activity + '회/월') + ' → 상위 그룹 중앙값은 1일 전)');
     if (tF > 0) need.push('<b>피드</b> ' + content + ' → 8개/월');
     need.push('멤버수는 노출 영향이 작으니 무리 안 해도 돼요');
     gap = '당신은 종합 <b>' + my + ' 티어</b>예요. 상위로 가려면: ' + need.join(' · ');
@@ -1116,7 +1140,7 @@ function renderMuntoBenchmark(formCat, members, activity, content, attend) {
     aSub='한쪽(액티비티 또는 피드)만 돌고 있어요. 둘 다 꾸준해야 상위 노출이 유지돼요.';
   } else {
     aColor='#ef4444'; aBg='#fef2f2'; aEmoji='🚨'; aTitle='휴면 위험 — 노출 제외 가능';
-    aSub='최근 액티비티·피드가 0이에요. 문토는 대화가 끊긴 클럽을 노출에서 빼버려요(하위권은 51일+ 미활동).';
+    aSub='최근 액티비티·피드가 0이에요. 문토는 대화가 끊긴 클럽을 노출에서 빼버려요(12/2 실측: 노출 하위 25%는 마지막 대화 60일+).';
   }
 
   // 멤버 비교 바
@@ -1236,6 +1260,10 @@ function analyzeMunto() {
   const members  = parseInt(document.getElementById('t-members').value) || 0;
   const newMem   = parseInt(document.getElementById('t-newmembers').value) || 0;
   const activity = parseInt(document.getElementById('t-activity').value) || 0;
+  // 마지막 대화 경과(시간). 빈칸이면 -1(미입력). 0시간(방금)도 유효한 입력.
+  const _talkRaw = parseFloat((document.getElementById('t-lasttalk')||{}).value);
+  const _talkUnit = (document.getElementById('t-lasttalk-unit')||{}).value === 'd' ? 24 : 1;
+  const lastTalkH = (Number.isFinite(_talkRaw) && _talkRaw >= 0) ? _talkRaw * _talkUnit : -1;
   const attend   = parseInt(document.getElementById('t-attend').value) || 0;
   const content  = parseInt(document.getElementById('t-content').value) || 0;
   const reaction = parseInt(document.getElementById('t-reaction').value) || 0;
@@ -1257,7 +1285,7 @@ function analyzeMunto() {
   if (hasKw) seo += 20;
   if (intro.length >= 120) seo += 30; else if (intro.length >= 50) seo += 15;
   if (photo === 'great') seo += 30; else if (photo === 'real') seo += 18; else if (photo === 'basic') seo += 8;
-  // ★추가: 클럽 등급 — 문토 자체 알고리즘 노출 순위에 직접 반영
+  // 클럽 등급 가산 — 경험칙(데이터 검증 전). 수집 데이터에 등급 필드가 없어 노출과의 관계는 확인 안 됨
   if (clubLevel === 'gold') seo += 25;
   else if (clubLevel === 'silver') seo += 15;
   else if (clubLevel === 'bronze') seo += 8;
@@ -1294,7 +1322,10 @@ function analyzeMunto() {
   ltvScore = Math.min(100, ltvScore);
 
   // 실측: 문토 노출순위 ↔ '최근 대화·활동(최신성)' 상관 0.998(거의 결정적) → 최신성 최상위 단독 가중(act 내 중복분 보정해 act 가중 하향)
-  const rec = activity >= 4 ? 100 : activity >= 3 ? 85 : activity >= 2 ? 60 : activity >= 1 ? 30 : 5;
+  // [text1202] 클럽 목록의 실제 정렬 키는 '마지막 대화 시각'(12/2 실측 ρ 0.995). 입력하면 그 값으로 최신성을 계산하고,
+  //   비워 두면 예전처럼 월 액티비티 횟수로 대신 추정한다(기존 입력만으로도 그대로 동작).
+  const recByActivity = activity >= 4 ? 100 : activity >= 3 ? 85 : activity >= 2 ? 60 : activity >= 1 ? 30 : 5;
+  const rec = lastTalkH >= 0 ? muntoTalkRec(lastTalkH) : recByActivity;
   const total = Math.round(rec*0.38 + seo*0.14 + act*0.12 + trust*0.13 + cvr*0.11 + charm*0.07 + ltvScore*0.05);
   const { g, l } = grade(total, 'munto');
 
@@ -1367,7 +1398,7 @@ function analyzeMunto() {
   // 별점 → 노출 (추천 배지 = 노출 신호)
   if (rating >= 4.7) tExpChecks.push({ type:'ok', title:`별점 ${rating.toFixed(1)}★ — 추천 배지 조건 달성`, desc: pick([
     `4.7★↑는 문토 추천 클럽 배지 조건이에요. 배지가 붙으면 검색 결과에서 강조 표시되고 추천 피드 배치 우선순위가 올라가요. 후기 독려 루틴을 유지해서 이 점수를 지키세요.`,
-    `${rating.toFixed(1)}★은 문토 전체 클럽 상위 10% 수준이에요. 이 별점을 유지하면 플랫폼이 자동으로 추천 노출을 늘려줘요 — 신규 멤버 유입이 지속적으로 생기는 구조예요.`,
+    `${rating.toFixed(1)}★은 높은 별점이에요. 가입 전에 별점을 보는 사람이 많아서 신규 멤버 유입에 도움이 돼요.`,
     `${rating.toFixed(1)}★ 유지를 위해 가장 중요한 것: 매 액티비티 후 참여자들에게 후기 요청 메시지를 보내는 루틴이에요. 이 루틴이 끊기면 신규 후기가 줄고 평점이 내려가요.`,
     `추천 배지 조건 충족 중이에요. 배지가 있는 클럽은 같은 검색에서 배지 없는 클럽보다 2~3배 많이 클릭돼요 — 지금 운영 방식을 절대 바꾸지 마세요.`,
   ]) });
@@ -1406,7 +1437,7 @@ function analyzeMunto() {
 
   // 전환율 → 노출 (플랫폼 랭킹 신호)
   if (cvrRate >= 8) tExpChecks.push({ type:'ok', title:`전환율 ${cvrRate.toFixed(1)}% — 클럽 매력도 우수`, desc: pick([
-    `조회 대비 ${cvrRate.toFixed(1)}% 전환율은 문토 상위 15% 수준이에요. 대표 사진·제목·소개글이 방문자의 기대를 충족시키고 있다는 증거예요. 지금 구성을 유지하세요.`,
+    `조회 대비 ${cvrRate.toFixed(1)}% 전환율은 좋은 편이에요. 대표 사진·제목·소개글이 방문자의 기대를 충족시키고 있다는 증거예요. 지금 구성을 유지하세요.`,
     `전환율 ${cvrRate.toFixed(1)}%는 10명이 보면 그 중 1명 가까이 가입한다는 뜻이에요. 문토 평균(약 3~4%)을 크게 넘는 수치예요. 어떤 요소가 전환을 만드는지 분석해서 A/B 테스트에 활용하세요.`,
     `높은 전환율은 대표 사진·제목·소개글 3박자가 맞아떨어진 결과예요. 이 중 하나라도 바꾸면 전환율이 내려갈 수 있으니 A/B 테스트로 검증 후 변경하세요.`,
     `전환율 ${cvrRate.toFixed(1)}%는 문토 내에서 상위권이에요. 이 수치를 유지하면서 조회수를 늘리는 것이 다음 성장 단계예요 — 외부 홍보나 플랫폼 게시글 활동으로 노출을 더 늘려보세요.`,
@@ -1567,7 +1598,7 @@ function analyzeMunto() {
   // ── 피드 반응률 (tExpChecks) ──
   if (reaction >= 30) tExpChecks.push({ type:'ok', title:`피드 반응률 ${reaction}% — 알고리즘 노출 신호 우수`, desc: pick([
     `피드 반응률 30%↑는 문토가 이 클럽을 "참여자들이 만족하는 클럽"으로 인식하는 수준이에요. 이 반응률을 유지하면 취향 연결 추천 풀에서 상위권을 유지해요.`,
-    `반응률 ${reaction}%는 상위 15% 문토 클럽 수준이에요. 댓글 + 좋아요가 많은 게시글 유형을 파악해서 그 포맷을 더 자주 발행해보세요.`,
+    `반응률 ${reaction}%는 높은 편이에요. 댓글 + 좋아요가 많은 게시글 유형을 파악해서 그 포맷을 더 자주 발행해보세요.`,
     `피드 반응률이 높은 클럽은 기존 멤버들이 "이 게시글을 봐야겠다"는 동기를 느끼는 상태예요. 이 동기를 유지하려면 멤버들의 이야기를 담은 콘텐츠 비율을 높여보세요.`,
     `높은 반응률은 클럽 콘텐츠 전략이 잘 맞는다는 신호예요. 가장 반응이 좋은 게시글 3개를 분석해서 "반응 높은 콘텐츠 패턴"을 찾아 반복하세요.`,
   ]) });
@@ -1606,7 +1637,7 @@ function analyzeMunto() {
 
   // ── 잔존율 (tOpChecks) ──
   if (retention >= 70) tOpChecks.push({ type:'ok', title:`잔존율 ${retention}% — 멤버 충성도 최상위`, desc: pick([
-    `잔존율 70%↑는 문토 상위 10% 클럽 수준이에요. 멤버들이 클럽에서 지속적으로 가치를 얻고 있다는 명확한 신호예요. 이 수치를 유지하는 핵심 요소를 분석해서 루틴화하세요.`,
+    `잔존율 70%↑는 높은 편이에요. 멤버들이 클럽에서 지속적으로 가치를 얻고 있다는 명확한 신호예요. 이 수치를 유지하는 핵심 요소를 분석해서 루틴화하세요.`,
     `잔존율 ${retention}%는 클럽 운영의 질이 높다는 증거예요. 문토 취향 연결 알고리즘도 잔존율 높은 클럽을 더 적극적으로 추천해요.`,
     `잔존율이 높은 클럽은 멤버들이 "다음 액티비티가 기다려지는" 이유가 있어요. 그 이유가 무엇인지 멤버에게 직접 물어보고, 그것을 더 강화하세요.`,
     `잔존율 ${retention}% 유지 비결을 장기 멤버들에게 물어보세요. "이 클럽을 계속 참여하는 이유"를 알면 그것이 신규 멤버 모집 메시지가 되고 더 적합한 멤버를 끌어당겨요.`,
@@ -1712,8 +1743,8 @@ function analyzeMunto() {
   document.getElementById('t-roadmap').innerHTML = roadmapHtml(roads, 'munto');
   renderGhostClub(activity, content, reaction, members);
   renderMuntoBenchmark((document.getElementById('t-category')||{}).value||'', members, activity, content, attend);
-  renderMuntoRankDiag(activity, content, members, attend);
-  renderMuntoTiers(activity, content, members, attend);
+  renderMuntoRankDiag(activity, content, members, attend, lastTalkH);
+  renderMuntoTiers(activity, content, members, attend, lastTalkH);
   renderMuntoBoost((document.getElementById('t-clubAge')||{}).value||'');
   renderSNSKit('t-sns-kit', 'munto');
 
@@ -2007,10 +2038,10 @@ function drawRadarGeneric(canvasId,scores,labels,color,legendId){
 }
 function renderAIDiagGeneric(total,scores,labels,emojiId,nameId,scoreLineId,twId,tagsId,color,platform){
   let emoji,gradeName,gradeDesc;
-  if(total>=88){emoji='🏆✨';gradeName='최상위 등급';gradeDesc='알고리즘 최우선 추천 — 상위 5% 수준이에요';}
-  else if(total>=73){emoji='🥇';gradeName='프리미엄 등급';gradeDesc='상위 15% 경쟁력 — 꾸준히 유지하면 최상위예요';}
-  else if(total>=55){emoji='🌿';gradeName='성장 등급';gradeDesc='상위 35% 수준 — 핵심 약점 하나 개선하면 도약해요';}
-  else if(total>=35){emoji='🌱';gradeName='새싹 등급';gradeDesc='중위권 — 전략적 개선으로 빠르게 올라갈 수 있어요';}
+  if(total>=88){emoji='🏆✨';gradeName='최상위 등급';gradeDesc='알고리즘 최우선 추천 — 88점 이상 최상위 점수대예요';}
+  else if(total>=73){emoji='🥇';gradeName='프리미엄 등급';gradeDesc='73점 이상 — 꾸준히 유지하면 최상위예요';}
+  else if(total>=55){emoji='🌿';gradeName='성장 등급';gradeDesc='55점 이상 — 핵심 약점 하나 개선하면 도약해요';}
+  else if(total>=35){emoji='🌱';gradeName='새싹 등급';gradeDesc='35점 이상 — 전략적 개선으로 빠르게 올라갈 수 있어요';}
   else{emoji='🪴';gradeName='씨앗 단계';gradeDesc='개선이 필요한 상태예요';}
   const emojiEl=document.getElementById(emojiId),nameEl=document.getElementById(nameId),slEl=document.getElementById(scoreLineId);
   if(emojiEl)emojiEl.textContent=emoji;
@@ -2040,10 +2071,10 @@ function renderAIDiagGeneric(total,scores,labels,emojiId,nameId,scoreLineId,twId
 function renderAlgoGaugeGeneric(total,fillId,pctId,tierIds,activeClass){
   if(window.MyRecord){try{MyRecord.note(total);}catch(e){}}
   let fillPct,tierIdx,tierLabel;
-  if(total>=75){fillPct=85+(total-75)*0.6;tierIdx=3;tierLabel='상위 10%';}
-  else if(total>=55){fillPct=55+(total-55)*1.5;tierIdx=2;tierLabel='상위 25%';}
-  else if(total>=35){fillPct=28+(total-35)*1.35;tierIdx=1;tierLabel='상위 50%';}
-  else{fillPct=total*0.8;tierIdx=0;tierLabel='하위 30%';}
+  if(total>=75){fillPct=85+(total-75)*0.6;tierIdx=3;tierLabel='4단계 · 75점+';}
+  else if(total>=55){fillPct=55+(total-55)*1.5;tierIdx=2;tierLabel='3단계 · 55~74점';}
+  else if(total>=35){fillPct=28+(total-35)*1.35;tierIdx=1;tierLabel='2단계 · 35~54점';}
+  else{fillPct=total*0.8;tierIdx=0;tierLabel='1단계 · 0~34점';}
   fillPct=Math.min(100,Math.round(fillPct));
   const fEl=document.getElementById(fillId),pEl=document.getElementById(pctId);
   if(fEl){fEl.style.width='0%';setTimeout(()=>{fEl.style.width=fillPct+'%';},100);}

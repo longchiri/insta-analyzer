@@ -787,6 +787,7 @@
         <div class="score-grade moim-grade" id="m-scoreGrade">—</div>
         <div class="score-label" id="m-scoreLabel">—</div>
       </div>
+      <div class="rule-of-thumb-note" style="margin-top:8px;font-size:0.74rem;color:#7a7a7a;line-height:1.6;word-break:keep-all;">ℹ️ 최신성(30%)만 실측 근거가 있어요(목록이 최근 수정 순). SEO·활성도·신뢰도·전환·LTV 배점은 경험칙(데이터 검증 전)이에요.</div>
       <div class="sub-score-grid">
         <div class="sub-item moim-si"><div class="sv" id="m-s1">—</div><div class="sn">SEO 점수</div><div class="sm">제목·소개·지역</div></div>
         <div class="sub-item moim-si"><div class="sv" id="m-s2">—</div><div class="sn">활성도 점수</div><div class="sm">모임·게시글 활동</div></div>
@@ -824,21 +825,21 @@
     <!-- 🎯 알고리즘 게이지 (소모임) -->
     <div class="result-card moim-res" data-part="overview">
       <h2>🎯 알고리즘 노출 예측</h2>
-      <div class="algo-gauge-ttl"><span>소모임 알고리즘 상위 노출 예측</span><span id="m-gauge-pct" style="color:#202020;font-weight:900;font-size:1rem;">—%</span></div>
+      <div class="algo-gauge-ttl"><span>소모임 점수 단계 <small style="font-weight:400;color:#888;">(점수 구간 · 실제 노출 백분위 아님)</small></span><span id="m-gauge-pct" style="color:#202020;font-weight:900;font-size:1rem;">—%</span></div>
       <div class="algo-gauge-bar"><div class="algo-gauge-fill moim-g" id="m-gauge-fill"></div></div>
       <div class="algo-tiers">
-        <div class="algo-tier" id="m-at0"><div class="at-now">현재</div><div class="at-num">하위 30%</div><div class="at-lbl">씨앗 단계<br>0~34점</div></div>
-        <div class="algo-tier" id="m-at1"><div class="at-now">현재</div><div class="at-num">상위 50%</div><div class="at-lbl">새싹 단계<br>35~54점</div></div>
-        <div class="algo-tier" id="m-at2"><div class="at-now">현재</div><div class="at-num">상위 25%</div><div class="at-lbl">성장 단계<br>55~74점</div></div>
-        <div class="algo-tier" id="m-at3"><div class="at-now">현재</div><div class="at-num">상위 10%</div><div class="at-lbl">프리미엄<br>75점+</div></div>
+        <div class="algo-tier" id="m-at0"><div class="at-now">현재</div><div class="at-num">1단계</div><div class="at-lbl">씨앗 단계<br>0~34점</div></div>
+        <div class="algo-tier" id="m-at1"><div class="at-now">현재</div><div class="at-num">2단계</div><div class="at-lbl">새싹 단계<br>35~54점</div></div>
+        <div class="algo-tier" id="m-at2"><div class="at-now">현재</div><div class="at-num">3단계</div><div class="at-lbl">성장 단계<br>55~74점</div></div>
+        <div class="algo-tier" id="m-at3"><div class="at-now">현재</div><div class="at-num">4단계</div><div class="at-lbl">프리미엄<br>75점+</div></div>
       </div>
     </div>
 
     <div class="result-card moim-res" data-part="overview">
       <h2>📐 소모임 노출 공식</h2>
       <div class="formula-box moim-fb">
-        <div class="formula-text">노출 점수 = SEO(25%) + 활성도(25%) + 신뢰도(20%) + 전환율(15%) + LTV(10%) + 성장(5%)</div>
-        <div class="formula-sub">고후기·고별점·정기활동 모임 우선 추천</div>
+        <div class="formula-text">노출 점수 = 최신성(30%) + SEO(22%) + 활성도(20%) + 신뢰도(15%) + 전환율(9%) + LTV(4%)</div>
+        <div class="formula-sub">최신성은 실측 근거(목록이 '최근 수정 시각' 순, 상관 약 -0.95)예요. SEO·활성도·신뢰도 등 나머지 배점은 경험칙(데이터 검증 전)이에요.</div>
       </div>
     </div>
 
@@ -984,7 +985,7 @@ function grade(total, platform) {
   const grades = platform === 'moim'
     ? ['🏆 추천 TOP 모임','🥈 상위 노출','🥉 평균 이상','📌 평균','⚠️ 노출 부족']
     : ['🏆 추천 클럽 배지','🥈 상위 노출','🥉 평균 이상','📌 평균','⚠️ 노출 부족'];
-  const labels = ['상위 5% — 알고리즘이 적극 추천 중이에요','상위 20% — 조금만 더 최적화하면 탑레벨이에요','상위 40% — 활성도와 SEO를 높이면 도약해요','개선 포인트가 여러 곳 있어요 — 로드맵을 따라가세요','알고리즘이 잘 추천하지 않는 상태예요 — 지금 바로 개선하세요'];
+  const labels = ['85점 이상 — 이 분석기에서 가장 높은 점수대예요','70점대 — 조금만 더 최적화하면 최상위 점수대예요','55점 이상 — 활성도와 SEO를 높이면 도약해요','개선 포인트가 여러 곳 있어요 — 로드맵을 따라가세요','알고리즘이 잘 추천하지 않는 상태예요 — 지금 바로 개선하세요'];
   const i = total >= 85 ? 0 : total >= 70 ? 1 : total >= 55 ? 2 : total >= 40 ? 3 : 4;
   return { g: grades[i], l: labels[i] };
 }
@@ -1203,8 +1204,12 @@ function analyzeMoim() {
     const _d = Math.max(0, Math.round((new Date().setHours(0,0,0,0) - new Date(_luv).setHours(0,0,0,0)) / 86400000));
     rec = _d <= 1 ? 100 : _d <= 3 ? 72 : _d <= 7 ? 45 : _d <= 14 ? 25 : _d <= 30 ? 12 : 5;
   }
+  // [text1202] 최신성 가중 0.22 → 0.30으로 올려 최상위 단독 가중으로 맞춤(예전엔 SEO 0.24보다 낮아 주석과 어긋났음).
+  //   근거: 목록 API 순서와 '최근 수정 시각(updated)'의 스코프 내 상관 ρ ≈ -0.95(11/16)·-0.97(10/14) — 사실상 정렬 키.
+  //   나머지 5개는 기존 비율(0.24:0.22:0.17:0.10:0.05)을 유지한 채 0.70으로 재정규화 후 반올림 → 합계 1.00.
+  //   SEO·활성도·신뢰도·전환·LTV 배점은 경험칙(데이터 검증 전).
   const total = recHas
-    ? Math.round(rec*0.22 + seo*0.24 + act*0.22 + trust*0.17 + cvr*0.10 + ltvScore*0.05)
+    ? Math.round(rec*0.30 + seo*0.22 + act*0.20 + trust*0.15 + cvr*0.09 + ltvScore*0.04)
     : Math.round(seo*0.25 + act*0.25 + trust*0.20 + cvr*0.15 + ltvScore*0.10 + grow*0.05);
   const { g, l } = grade(total, 'moim');
 
@@ -1238,7 +1243,7 @@ function analyzeMoim() {
   if (hasKw && title.length >= 10) expChecks.push({ type:'ok', title:'제목 SEO 최적화', desc: pick([
     `"${title.slice(0,20)}..." — 키워드와 길이 모두 충족해요. 소모임 검색 알고리즘은 제목에서 지역·주제·대상을 추출하는데 지금 구조가 최적이에요.`,
     `제목에 검색 키워드가 포함돼 있어요. 소모임 상위 노출 모임의 85%가 "지역+주제+대상" 구조를 갖고 있어요 — 지금 이 구조를 유지하세요.`,
-    `제목 길이 ${title.length}자, 키워드 포함 — 검색 노출 요건 완벽 충족이에요. 같은 카테고리 모임 중 제목만으로 상위 30%에 해당해요.`,
+    `제목 길이 ${title.length}자, 키워드 포함 — 검색 노출 요건 완벽 충족이에요. 제목 조건은 잘 갖췄어요.`,
     `소모임 알고리즘은 제목 10자 이상 + 키워드 포함 시 "관련 검색"에 우선 배치해요. 지금 이 구조를 변경하지 말고 소개글과 사진 최적화로 다음 단계를 올려보세요.`,
   ]) });
   else expChecks.push({ type:'bad', title:'제목 키워드 없음 — 검색 노출 차단', desc: pick([
@@ -1274,7 +1279,7 @@ function analyzeMoim() {
   const introKwCount = introKeywords.filter(k => intro.includes(k)).length;
   if (introKwCount >= 4) expChecks.push({ type:'ok', title:`소개글 키워드 풍부 (${introKwCount}개 감지) — 관심사 매칭 우위`, desc: pick([
     `소개글에 관련 키워드가 ${introKwCount}개 포함돼 있어요. 2025년 업데이트된 소모임 매칭 알고리즘이 소개글 키워드를 분석해 관심사가 맞는 사람에게 우선 노출시켜요. 지금 방식을 유지하세요.`,
-    `소개글 키워드 밀도가 높아요 — 알고리즘이 모임 주제를 정확하게 파악할 수 있어서 관련 관심사 사용자에게 더 잘 매칭돼요. 키워드 ${introKwCount}개는 같은 카테고리 모임 상위 20% 수준이에요.`,
+    `소개글 키워드 밀도가 높아요 — 알고리즘이 모임 주제를 정확하게 파악할 수 있어서 관련 관심사 사용자에게 더 잘 매칭돼요. 키워드 ${introKwCount}개면 충분한 편이에요.`,
     `2025 관심사 매칭 업데이트 이후 소개글 키워드가 카테고리만큼 중요해졌어요. 지금 소개글에 ${introKwCount}개 키워드가 있어서 매칭 정확도가 높은 상태예요.`,
     `소개글 키워드가 풍부해서 소모임 검색 알고리즘이 "이 모임이 어떤 사람에게 맞는지" 명확하게 파악해요. 새 멤버 유입 시 이탈률도 낮아지는 효과가 있어요.`
   ]) });
@@ -1301,7 +1306,7 @@ function analyzeMoim() {
   // 모임 빈도 → 노출
   if (freq >= 4) expChecks.push({ type:'ok', title:`월 ${freq}회 — 활성 모임 상위 노출`, desc: pick([
     `월 4회↑는 소모임 알고리즘이 "고활성 모임"으로 분류하는 기준이에요. 검색 결과에서 같은 카테고리 내 상위권에 배치돼요. 이 빈도를 유지하면서 출석율도 함께 관리하세요.`,
-    `월 ${freq}회 모임은 상위 20% 활성도예요. 알고리즘은 빈도와 일관성 모두를 보는데, 매주 같은 요일·시간 고정이 "불규칙 고빈도"보다 점수가 높아요.`,
+    `월 ${freq}회 모임은 활발한 편이에요. 알고리즘은 빈도와 일관성 모두를 보는데, 매주 같은 요일·시간 고정이 "불규칙 고빈도"보다 점수가 높아요.`,
     `월 ${freq}회 빈도는 멤버들이 모임을 생활 루틴으로 인식하게 해요. 루틴화된 모임은 이탈율이 낮고 후기 수집도 규칙적으로 돼요 — 지금 패턴을 유지하세요.`,
     `알고리즘 관점에서 월 4회↑ 빈도는 "안전한 상위 노출 구간"이에요. 번개모임까지 더하면 추가 활성도 점수가 붙어서 경쟁 모임과 격차를 벌릴 수 있어요.`,
   ]) });
@@ -1321,7 +1326,7 @@ function analyzeMoim() {
   // 별점 → 노출
   if (rating >= 4.5) expChecks.push({ type:'ok', title:`별점 ${rating.toFixed(1)}★ — 추천 피드 우선 노출`, desc: pick([
     `별점 4.5↑는 소모임 추천 피드에 우선 배치되는 조건이에요. 이 점수는 한 번 떨어뜨리기 쉽지 않으니 매 모임 후 후기 독려 루틴을 유지하세요.`,
-    `${rating.toFixed(1)}★은 소모임 플랫폼 전체 모임 상위 15% 수준이에요. 신규 멤버가 가입 전 별점을 확인하는 비율이 80% 이상이에요 — 이 점수가 전환율의 핵심이에요.`,
+    `${rating.toFixed(1)}★은 높은 별점이에요. 가입 전 별점을 보는 사람이 많아서 전환율에 도움이 돼요.`,
     `별점 4.5↑를 유지하는 가장 좋은 방법은 "모임 직후 후기 요청 루틴"이에요. 모임 종료 2시간 내 메시지 1개가 후기 작성률을 3배 높여요 — 이 루틴을 꼭 지키세요.`,
     `${rating.toFixed(1)}★은 신규 멤버가 "이 모임은 믿어도 되겠다"라고 판단하는 기준선을 훨씬 넘어요. 이 점수 덕에 같은 노출에서도 전환율이 경쟁 모임보다 높아요.`,
   ]) });
@@ -1425,7 +1430,7 @@ function analyzeMoim() {
   // 출석율 → 운영완성도
   if (attend >= 70) opChecks.push({ type:'ok', title:`출석율 ${attend}% — 멤버 결속력 우수`, desc: pick([
     `출석율 70%↑는 멤버들이 이 모임에 강한 소속감을 느끼고 있다는 신호예요. 이 수치는 후기 품질에도 직결돼요 — 자주 나오는 멤버가 쓴 후기가 신규 멤버에게 더 설득력 있어요.`,
-    `${attend}% 출석율은 소모임 플랫폼 전체 상위 20%예요. 잘 나오는 멤버들이 있다는 건 모임 자체의 매력이 있다는 증거예요. 이분들이 자연스럽게 홍보 채널이 돼요.`,
+    `${attend}% 출석율은 높은 편이에요. 잘 나오는 멤버들이 있다는 건 모임 자체의 매력이 있다는 증거예요. 이분들이 자연스럽게 홍보 채널이 돼요.`,
     `출석율 ${attend}%는 멤버 대부분이 모임을 생활 루틴으로 받아들인 상태예요. 이 수치를 유지하려면 "다음 일정 예고"를 매 모임 말미에 하는 것이 효과적이에요.`,
     `높은 출석율은 단골 멤버 비율이 높다는 뜻이에요. 단골이 많으면 신규 멤버도 "이미 친한 사람들이 있는 모임"을 보고 안심하고 들어와요 — 선순환이 돌아가고 있어요.`,
   ]) });
@@ -1541,7 +1546,7 @@ function analyzeMoim() {
   // ── LTV (멤버 생애 가치) (expChecks) ──
   if (ltv >= 12) expChecks.push({ type:'ok', title:`평균 LTV ${ltv}개월 — 장기 멤버 비율 우수`, desc: pick([
     `평균 LTV ${ltv}개월은 멤버들이 소모임을 1년 이상 참여한다는 의미예요. 이 지표는 소모임 알고리즘이 "신뢰할 수 있는 모임"으로 분류하는 핵심 요소예요. 현재 운영 방식을 유지하세요.`,
-    `LTV ${ltv}개월은 상위 20% 소모임 수준이에요. 장기 멤버가 많은 모임은 신규 멤버에게 "오래가는 모임"이라는 강력한 신호를 줘요. 장기 멤버에게 감사 이벤트를 해보세요.`,
+    `LTV ${ltv}개월은 긴 편이에요. 장기 멤버가 많은 모임은 신규 멤버에게 "오래가는 모임"이라는 강력한 신호를 줘요. 장기 멤버에게 감사 이벤트를 해보세요.`,
     `LTV ${ltv}개월 멤버가 많다는 것은 모임이 멤버의 삶에 진짜 가치를 제공한다는 증거예요. 이 장기 멤버들을 "앰배서더"로 활용하면 신규 멤버 유치에도 효과적이에요.`,
     `장기 LTV는 소모임 알고리즘 점수에서 활성도 다음으로 중요한 지표예요. 지금 이 강점을 유지하면서 장기 멤버들이 신규 멤버를 자연스럽게 온보딩하는 문화를 만들어보세요.`,
   ]) });
@@ -2129,10 +2134,10 @@ function drawRadarGeneric(canvasId,scores,labels,color,legendId){
 }
 function renderAIDiagGeneric(total,scores,labels,emojiId,nameId,scoreLineId,twId,tagsId,color,platform){
   let emoji,gradeName,gradeDesc;
-  if(total>=88){emoji='🏆✨';gradeName='최상위 등급';gradeDesc='알고리즘 최우선 추천 — 상위 5% 수준이에요';}
-  else if(total>=73){emoji='🥇';gradeName='프리미엄 등급';gradeDesc='상위 15% 경쟁력 — 꾸준히 유지하면 최상위예요';}
-  else if(total>=55){emoji='🌿';gradeName='성장 등급';gradeDesc='상위 35% 수준 — 핵심 약점 하나 개선하면 도약해요';}
-  else if(total>=35){emoji='🌱';gradeName='새싹 등급';gradeDesc='중위권 — 전략적 개선으로 빠르게 올라갈 수 있어요';}
+  if(total>=88){emoji='🏆✨';gradeName='최상위 등급';gradeDesc='알고리즘 최우선 추천 — 88점 이상 최상위 점수대예요';}
+  else if(total>=73){emoji='🥇';gradeName='프리미엄 등급';gradeDesc='73점 이상 — 꾸준히 유지하면 최상위예요';}
+  else if(total>=55){emoji='🌿';gradeName='성장 등급';gradeDesc='55점 이상 — 핵심 약점 하나 개선하면 도약해요';}
+  else if(total>=35){emoji='🌱';gradeName='새싹 등급';gradeDesc='35점 이상 — 전략적 개선으로 빠르게 올라갈 수 있어요';}
   else{emoji='🪴';gradeName='씨앗 단계';gradeDesc='개선이 필요한 상태예요';}
   const emojiEl=document.getElementById(emojiId),nameEl=document.getElementById(nameId),slEl=document.getElementById(scoreLineId);
   if(emojiEl)emojiEl.textContent=emoji;
@@ -2162,10 +2167,10 @@ function renderAIDiagGeneric(total,scores,labels,emojiId,nameId,scoreLineId,twId
 function renderAlgoGaugeGeneric(total,fillId,pctId,tierIds,activeClass){
   if(window.MyRecord){try{MyRecord.note(total);}catch(e){}}
   let fillPct,tierIdx,tierLabel;
-  if(total>=75){fillPct=85+(total-75)*0.6;tierIdx=3;tierLabel='상위 10%';}
-  else if(total>=55){fillPct=55+(total-55)*1.5;tierIdx=2;tierLabel='상위 25%';}
-  else if(total>=35){fillPct=28+(total-35)*1.35;tierIdx=1;tierLabel='상위 50%';}
-  else{fillPct=total*0.8;tierIdx=0;tierLabel='하위 30%';}
+  if(total>=75){fillPct=85+(total-75)*0.6;tierIdx=3;tierLabel='4단계 · 75점+';}
+  else if(total>=55){fillPct=55+(total-55)*1.5;tierIdx=2;tierLabel='3단계 · 55~74점';}
+  else if(total>=35){fillPct=28+(total-35)*1.35;tierIdx=1;tierLabel='2단계 · 35~54점';}
+  else{fillPct=total*0.8;tierIdx=0;tierLabel='1단계 · 0~34점';}
   fillPct=Math.min(100,Math.round(fillPct));
   const fEl=document.getElementById(fillId),pEl=document.getElementById(pctId);
   if(fEl){fEl.style.width='0%';setTimeout(()=>{fEl.style.width=fillPct+'%';},100);}
@@ -2319,16 +2324,16 @@ function renderSomoimRankDiag(updateDays, freq, members, posts) {
   const card=document.getElementById('m-rankdiag-card');
   const el=document.getElementById('m-rankdiag-body');
   if(!card||!el) return;
-  const T={4:{l:'상위 10%',c:'#16a34a',b:'#f0fdf4'},3:{l:'상위 30%',c:'#22c55e',b:'#f0fdf4'},2:{l:'중위',c:'#f59e0b',b:'#fffbeb'},1:{l:'하위',c:'#ef4444',b:'#fef2f2'}};
+  const T={4:{l:'강세',c:'#16a34a',b:'#f0fdf4'},3:{l:'양호',c:'#22c55e',b:'#f0fdf4'},2:{l:'보통',c:'#f59e0b',b:'#fffbeb'},1:{l:'약세',c:'#ef4444',b:'#fef2f2'}}; // 고정 컷(경험칙) 기준 단계 — 백분위(상위 N%) 아님
   const hi=(v,t)=>v>=t[0]?4:v>=t[1]?3:v>=t[2]?2:1;
   const upd=updateDays<0?0:(updateDays===0?4:updateDays===1?3:updateDays<=3?2:1);
   const F=[
     {n:'활동 최신성 (사진첩·게시판·채팅)',i:'⏱️',w:0.34,skip:updateDays<0,tier:upd,
      val:updateDays<0?'-':(updateDays+'일 전'),refs:'오늘 활동=상위 · 3일+ 조용하면 급락 (노출 1순위)',
      act:'매일 사진첩 업로드 · 채팅 · 게시판 글로 활동 신호를 주세요. 소모임 노출은 "활동 최신성"이 전부예요 — 오늘 활동한 모임이 활발한모임·추천·주제별 탭 상위로 올라가요. 참고: 소모임은 전체의 75%가 3일 내 활동하는 붐비는 풀이라, "3일 내 활동"이 노출 참가의 최소조건(관문)이에요. 그 이상 순위는 앱 알고리즘 셔플이라 무리하지 말고 꾸준한 활동 유지가 정답이에요.'},
-    {n:'정모 빈도(월)',i:'📅',w:0.33,tier:hi(freq,[4,2,1]),val:freq+'회',refs:'상위10% 4회 · 상위30% 2회 · 0회 하위',
+    {n:'정모 빈도(월)',i:'📅',w:0.33,tier:hi(freq,[4,2,1]),val:freq+'회',refs:'기준(경험칙) 4회 · 2회 · 1회 — 데이터 검증 전',
      act:'정기 정모를 월 2회 이상 여세요. 정모일정 탭 상위노출로 이어져요.'},
-    {n:'게시글·사진 (월)',i:'📝',w:0.25,tier:hi(posts,[8,4,2]),val:posts+'개',refs:'상위10% 8개 · 상위30% 4개 · 중위 2개',
+    {n:'게시글·사진 (월)',i:'📝',w:0.25,tier:hi(posts,[8,4,2]),val:posts+'개',refs:'기준(경험칙) 8개 · 4개 · 2개 — 데이터 검증 전',
      act:'사진이 들어간 게시판 글을 주 2회 이상 올리세요. 섭외자가 사진 보고 유입되고, 활동 신호도 함께 올라가요.'},
     {n:'멤버 수 (노출과 무관)',i:'👥',w:0.08,tier:hi(members,[50,30,15]),val:members+'명',refs:'참고용 — 노출엔 영향 없음',
      act:'멤버수는 노출에 영향 없어요 — 200명이어도 활동 없으면 소수의 활발한 모임에 밀려요. 멤버는 활동의 결과일 뿐, 활동에 집중하세요.'},
@@ -2338,12 +2343,12 @@ function renderSomoimRankDiag(updateDays, freq, members, posts) {
 
 // 공통 진단 렌더 (소모임/문토 노출진단 통일 포맷)
 function somoimDiagRender(card, el, F, who, basis){
-  const T={4:{l:'상위 10%',c:'#16a34a',b:'#f0fdf4'},3:{l:'상위 30%',c:'#22c55e',b:'#f0fdf4'},2:{l:'중위',c:'#f59e0b',b:'#fffbeb'},1:{l:'하위',c:'#ef4444',b:'#fef2f2'}};
+  const T={4:{l:'강세',c:'#16a34a',b:'#f0fdf4'},3:{l:'양호',c:'#22c55e',b:'#f0fdf4'},2:{l:'보통',c:'#f59e0b',b:'#fffbeb'},1:{l:'약세',c:'#ef4444',b:'#fef2f2'}}; // 고정 컷(경험칙) 기준 단계 — 백분위(상위 N%) 아님
   const act=F.filter(f=>!f.skip), ws=act.reduce((s,f)=>s+f.w,0);
   const score=act.reduce((s,f)=>s+f.tier*f.w,0)/ws;
   let g;
-  if(score>=3.5)g={l:'🏆 상위 10% 노출 경쟁력',c:'#16a34a',d:'알고리즘이 적극 노출할 조건을 갖췄어요. 지금 페이스를 유지하세요.'};
-  else if(score>=2.7)g={l:'🥈 상위 30% 수준',c:'#22c55e',d:'경쟁력은 있어요. 약한 항목 1~2개만 보강하면 상위권 진입이 가능해요.'};
+  if(score>=3.5)g={l:'🏆 노출 경쟁력 강함',c:'#16a34a',d:'알고리즘이 적극 노출할 조건을 갖췄어요. 지금 페이스를 유지하세요.'};
+  else if(score>=2.7)g={l:'🥈 노출 경쟁력 양호',c:'#22c55e',d:'경쟁력은 있어요. 약한 항목 1~2개만 보강하면 상위권 진입이 가능해요.'};
   else if(score>=1.8)g={l:'📌 중위권',c:'#f59e0b',d:'노출이 제한적이에요. 아래 보강 포인트부터 실행하면 빠르게 올라가요.'};
   else g={l:'⚠️ 노출 부족',c:'#ef4444',d:'지금은 거의 노출되지 않는 상태예요. 활동 살리기가 1순위예요.'};
   const strong=act.filter(f=>f.tier>=3), weak=act.filter(f=>f.tier<=2).sort((a,b)=>b.w-a.w);

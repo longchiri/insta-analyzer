@@ -318,9 +318,9 @@
 <!-- 인트로 -->
 <div class="intro-box">
   <p class="why">
-    당근 알고리즘이 보는 핵심 신호는 <strong>채팅/신청 비율 · 재참여율 · 정모 빈도 · 후기 게시글</strong>이에요.<br/>
-    이 4가지는 전부 <strong>"멤버가 원하는 것을 얼마나 잘 충족시키는가"</strong>에서 나와요.<br/>
-    아래 5가지 프레임으로 멤버 니즈를 파악하면 알고리즘 신호가 자연스럽게 만들어져요.
+    당근 노출 데이터(65,070개)에서 순위와 가장 관련 있던 건 <strong>최근 활동</strong>이었어요. 그래도 같은 동네×카테고리 안에서는 연관이 약했고(상관 약 0.22), 멤버 수·일정 수·게시글 수는 0.14 이하로 더 약했어요.<br/>
+    채팅/신청 비율·재참여율 같은 값은 밖에서 볼 수 없어서 노출과의 관계는 <strong>데이터로 확인 안 됐어요</strong>.<br/>
+    그래도 멤버가 원하는 걸 채워 주면 모임이 꾸준히 움직이고, 그게 곧 '최근 활동'이 돼요. 아래 5가지 프레임으로 멤버 니즈를 파악해 보세요.
   </p>
 </div>
 
@@ -1535,7 +1535,7 @@ function showCatNeeds(key, el){
 
     <div style="background:linear-gradient(135deg,#fff7ed,#ffedd5); border-radius:12px; padding:14px 16px; margin:16px 0 20px; border-left:4px solid #FF6F0F;">
       <div style="font-size:0.78rem; color:#9a3412; line-height:1.9;">
-        당근은 <strong>조회→채팅/신청 CVR · 멤버 재참여율 · 정모 등록 빈도 · 후기·게시글</strong> 4가지를 핵심 알고리즘 신호로 봐요.<br/>
+        실측(65,070개)에서 당근 노출과 가장 관련 있던 건 <strong>최근 활동</strong>(최근 글·일정·댓글)이에요. 다만 연관은 약한 편(동네×카테고리 내 상관 약 0.22)이고, 채팅/신청 전환율·재참여율이 노출에 쓰이는지는 데이터로 확인 안 됐어요.<br/>
         2026년부터 Transformer 기반 유저 임베딩이 모임에도 적용돼 — <strong>모임장이 당근을 얼마나 활발히 쓰는지</strong>도 간접 영향을 줘요.
       </div>
     </div>

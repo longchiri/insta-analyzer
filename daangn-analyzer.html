@@ -922,7 +922,7 @@
       <label>마지막 활동 (며칠 전)
         <span class="info-wrap">
           <button class="info-btn" onclick="toggleTip(this)">ⓘ</button>
-          <span class="info-tooltip"><span class="tooltip-where">📍 당근앱 → 모임 → 일정·게시판 탭 → 가장 최근 글/일정 날짜</span>대전 실측: 상위10% 6일 이내 vs 하위 120일</span>
+          <span class="info-tooltip"><span class="tooltip-where">📍 당근앱 → 모임 → 일정·게시판 탭 → 가장 최근 글/일정 날짜</span>전국 실측: 노출 상위 10%의 중앙값 16일 vs 하위 30% 150일</span>
         </span>
         <span class="tip">가장 최근 일정·게시글이 며칠 전?</span>
       </label>
@@ -1130,6 +1130,7 @@
       <div class="score-grade" id="scoreGrade">—</div>
       <div class="score-label" id="scoreLabel">—</div>
     </div>
+    <div class="rule-of-thumb-note" style="margin-top:8px;font-size:0.74rem;color:#7a7a7a;line-height:1.6;word-break:keep-all;">ℹ️ "마지막 활동"(최신성)만 실측에서 노출과 가장 관련 있던 신호예요(그것도 약한 편, 상관 약 0.22). SEO·신뢰도·노출최적화·전환 배점은 경험칙(데이터 검증 전)이에요.</div>
 
     <!-- 세부 점수 (8개) -->
     <div class="sub-score-grid">
@@ -1204,34 +1205,34 @@
   <div class="result-card" data-part="ai">
     <h2>🎯 알고리즘 노출 예측</h2>
     <div class="algo-gauge-ttl">
-      <span>현재 당근 알고리즘 상위 노출 예측</span>
+      <span>현재 점수 단계 <small style="font-weight:400;color:#888;">(점수 구간 · 실제 노출 백분위 아님)</small></span>
       <span id="algoGaugePct" style="color:#ff4628;font-weight:900;font-size:1rem;">—%</span>
     </div>
     <div class="algo-gauge-bar"><div class="algo-gauge-fill" id="algoGaugeFill"></div></div>
     <div class="algo-tiers">
       <div class="algo-tier" id="atier0">
         <div class="at-now">현재</div>
-        <div class="at-num">하위 30%</div>
+        <div class="at-num">1단계</div>
         <div class="at-lbl">씨앗 단계<br>0~34점</div>
       </div>
       <div class="algo-tier" id="atier1">
         <div class="at-now">현재</div>
-        <div class="at-num">상위 50%</div>
+        <div class="at-num">2단계</div>
         <div class="at-lbl">새싹 단계<br>35~54점</div>
       </div>
       <div class="algo-tier" id="atier2">
         <div class="at-now">현재</div>
-        <div class="at-num">상위 25%</div>
+        <div class="at-num">3단계</div>
         <div class="at-lbl">성장 단계<br>55~74점</div>
       </div>
       <div class="algo-tier" id="atier3">
         <div class="at-now">현재</div>
-        <div class="at-num">상위 10%</div>
+        <div class="at-num">4단계</div>
         <div class="at-lbl">당근·황금<br>75점+</div>
       </div>
     </div>
     <div style="margin-top:14px;padding:12px 14px;background:#fff8f3;border-radius:10px;font-size:0.78rem;color:#666;border:1px solid #FFE0C8;line-height:1.7;word-break:keep-all;">
-      <strong style="color:#ff4628;">💡 노출 예측 기준 (공식 FAQ + 실측)</strong> — 당근 모임 노출은 ①<strong>최근 활동 최신성</strong>(글·일정·댓글이 최근일수록 상위 — 실측 1순위) ②<strong>관심사 적합성</strong>(개인화) ③<strong>거리</strong>(가까운 동네) 순이에요. 실측 상관 0.34로 최신성이 가장 강했고, 당근 공식 고객센터 기준과도 일치해요. 🎯 전국 65,070개 실측 기준 63%가 30일+ 방치라, 꾸준한 활동만 유지해도 대부분을 제칠 수 있어요(블루오션).
+      <strong style="color:#ff4628;">💡 노출 예측 기준 (공식 FAQ + 실측)</strong> — 당근 모임 노출은 ①<strong>최근 활동 최신성</strong>(글·일정·댓글이 최근일수록 상위 — 실측 1순위) ②<strong>관심사 적합성</strong>(개인화) ③<strong>거리</strong>(가까운 동네) 순이에요. 실측에서 최신성이 가장 관련이 컸지만 같은 동네×카테고리 안 상관은 약 0.22로 약한 편이라, 최신성 하나로 순위가 정해지지는 않아요. 방향은 당근 공식 고객센터 기준과 같아요. 🎯 전국 65,070개 실측 기준 63%가 30일+ 방치라, 꾸준한 활동만 유지해도 대부분을 제칠 수 있어요(블루오션).
     </div>
   </div>
 
@@ -1240,9 +1241,10 @@
     <h2>📐 당근 모임 노출 공식</h2>
     <div class="formula-box">
       <div class="formula-text">
-        노출 점수 = SEO(25%) + 활성도(25%) + 신뢰도(20%) + 노출최적화(15%) + 전환율(10%) + 성장(5%)
+        마지막 활동 입력 시: 최근 활동(30%) + 활성도(22%) + SEO(18%) + 신뢰도(15%) + 노출최적화(8%) + 전환율(5%) + 성장(2%)<br>
+        미입력 시: SEO(25%) + 활성도(25%) + 신뢰도(20%) + 노출최적화(15%) + 전환율(10%) + 성장(5%)
       </div>
-      <div class="formula-sub">알고리즘 가중치 — 활성 모임·신뢰 호스트 우선 노출</div>
+      <div class="formula-sub">최근 활동만 실측(65,070개)에서 노출과 가장 관련 있던 신호예요. 나머지 배점(SEO·신뢰도 등)은 경험칙(데이터 검증 전)이에요.</div>
     </div>
   </div>
 
@@ -1316,8 +1318,9 @@
     <div style="background:#f8fafc;border-radius:12px;padding:14px;">
       <div style="font-weight:700;font-size:.88rem;color:#1e293b;margin-bottom:8px;">🏆 노출 그룹별 진입선 (대전 실측 중위값)</div>
       <div style="font-size:.8rem;color:#475569;line-height:1.8;">
-        <strong>상위 10%</strong>: 일정 11회 · 참여율 50% · 멤버 40명 · 최근활동 5일<br>
-        <strong>상위 30%</strong>: 일정 2회 · 참여율 25% · 멤버 22명 · 최근활동 21일<br>
+        <strong>노출 상위 그룹</strong>: 일정 11회 · 참여율 50% · 멤버 40명 · 최근활동 5일<br>
+        <strong>그 다음 그룹</strong>: 일정 2회 · 참여율 25% · 멤버 22명 · 최근활동 21일<br>
+        <span style="color:#647488;">※ 과거 대전 수집 기준 그룹 중위값이에요. 그룹 경계가 백분위(상위 10% 등)인지는 확인되지 않았어요.</span><br>
         <span style="color:#647488;">→ 위 "노출 진단"에서 내 모임이 어디인지 항목별로 확인하세요. (전국 데이터 수집 중 — 카테고리별 정밀 갱신 예정)</span>
       </div>
     </div>
@@ -1588,7 +1591,9 @@ function analyze() {
   const challengeYn    = document.getElementById('challengeYn').value;
   const slotFillRate   = parseInt(document.getElementById('slotFillRate').value) || 0;
   const totalSchedules = parseInt(document.getElementById('totalSchedules').value) || 0;
-  const lastActivityDays = parseInt((document.getElementById('lastActivityDays')||{}).value) || -1;
+  // 0일(오늘 활동)도 유효한 입력 — 빈칸·숫자 아님만 미입력(-1)으로 처리
+  const _lastActRaw = parseInt((document.getElementById('lastActivityDays')||{}).value, 10);
+  const lastActivityDays = (Number.isFinite(_lastActRaw) && _lastActRaw >= 0) ? _lastActRaw : -1;
 
   // 섹션 7 — 추가 노출 채널
   const photoCount   = parseInt(document.getElementById('photoCount').value) || 0;
@@ -1740,14 +1745,19 @@ function analyze() {
   if (postVariety === 'diverse') community += 10; else if (postVariety === 'some') community += 6;
   community = Math.min(100, Math.max(0, community));
 
-  // 종합 점수
-  const total = Math.round(seo * 0.25 + act * 0.25 + trust * 0.20 + exp * 0.15 + cvr * 0.10 + grow * 0.05);
+  // 종합 점수 — 실측 1순위 '최신성(최근 활동)'을 최상위 단독 가중으로 반영(마지막 활동 입력 시)
+  const recHas = lastActivityDays >= 0;
+  let rec = 0;
+  if (recHas) rec = lastActivityDays <= 5 ? 100 : lastActivityDays <= 14 ? 80 : lastActivityDays <= 30 ? 55 : lastActivityDays <= 60 ? 30 : lastActivityDays <= 120 ? 12 : 5;
+  const total = recHas
+    ? Math.round(rec * 0.30 + seo * 0.18 + act * 0.22 + trust * 0.15 + exp * 0.08 + cvr * 0.05 + grow * 0.02)
+    : Math.round(seo * 0.25 + act * 0.25 + trust * 0.20 + exp * 0.15 + cvr * 0.10 + grow * 0.05);
 
   // ── 등급 ──
   let grade, label;
-  if (total >= 85) { grade = '🏆 최상위 노출'; label = '당근 모임 상위 5% — 알고리즘이 적극 추천 중이에요'; }
-  else if (total >= 70) { grade = '🥈 상위 노출'; label = '상위 20% 수준 — 조금만 더 최적화하면 탑레벨이에요'; }
-  else if (total >= 55) { grade = '🥉 평균 이상'; label = '상위 40% 수준 — 활성도와 SEO를 높이면 도약할 수 있어요'; }
+  if (total >= 85) { grade = '🏆 최상위 노출'; label = '85점 이상 — 이 분석기에서 가장 높은 점수대예요'; }
+  else if (total >= 70) { grade = '🥈 상위 노출'; label = '70점대 — 조금만 더 최적화하면 최상위 점수대예요'; }
+  else if (total >= 55) { grade = '🥉 평균 이상'; label = '55점 이상 — 활성도와 SEO를 높이면 도약할 수 있어요'; }
   else if (total >= 40) { grade = '📌 평균'; label = '개선 포인트가 여러 곳 있어요 — 로드맵을 따라가세요'; }
   else { grade = '⚠️ 노출 부족'; label = '알고리즘이 모임을 잘 추천하지 않는 상태예요 — 지금 바로 개선하세요'; }
 
@@ -2013,14 +2023,14 @@ function analyze() {
   let diagLines = [];
   if (total >= 85) {
     diagLines = [
-      `현재 모임은 <strong>당근 알고리즘 상위 5%</strong>에 해당하는 <strong>${total}점</strong>이에요. 대부분의 모임이 도달하지 못하는 수준이에요.`,
+      `현재 모임은 <strong>${total}점</strong>으로 이 분석기의 최상위 점수대(85점+)예요. 입력한 항목 대부분이 잘 갖춰져 있어요.`,
       `<strong>${bestStat.name}(${Math.round(bestStat.val)}점)</strong>이 탁월해요. 이 지표가 다른 모임 대비 가장 강력한 경쟁 우위예요. 절대 건드리지 마세요.`,
       `유일한 개선 여지는 <strong>${worstStat.name}(${Math.round(worstStat.val)}점)</strong>이에요. 이것만 올려도 최상위 모임으로 굳어져요. 아래 로드맵 1번이 바로 이 지표예요.`,
       `지금 단계에서 가장 중요한 건 '유지'예요. 잘 되는 것들을 바꾸지 말고, 약점 1개만 조용히 잡아나가세요.`
     ];
   } else if (total >= 70) {
     diagLines = [
-      `총점 <strong>${total}점</strong> — 상위 20% 수준이에요. 상위 5%까지는 <strong>${85 - total}점</strong>만 더 올리면 돼요.`,
+      `총점 <strong>${total}점</strong> — 70점대예요. 최상위 점수대(85점)까지는 <strong>${85 - total}점</strong>만 더 올리면 돼요.`,
       `<strong>${bestStat.name}(${Math.round(bestStat.val)}점)</strong>이 강점으로 작용해 노출을 이끌고 있어요. 이 부분은 계속 유지하면 돼요.`,
       `반면 <strong>${worstStat.name}(${Math.round(worstStat.val)}점)</strong>과 <strong>${secondWorst.name}(${Math.round(secondWorst.val)}점)</strong>이 발목을 잡고 있어요.`,
       `로드맵 1번·2번을 이번 주 안에 실행해보세요. 작은 변화도 총점에 즉시 반영되는 구간이에요.`
@@ -2029,7 +2039,7 @@ function analyze() {
     diagLines = [
       `총점 <strong>${total}점</strong> — 평균 이상이지만 아직 성장 여지가 많이 남아 있어요.`,
       `<strong>${bestStat.name}(${Math.round(bestStat.val)}점)</strong>은 잘 되어 있는데, <strong>${worstStat.name}(${Math.round(worstStat.val)}점)</strong>이 전체 점수를 끌어내리고 있어요.`,
-      `지금 상태에서 개선 가능한 포인트가 <strong>3~4개</strong> 있어요. 로드맵 순서대로 하나씩 해결하면 <strong>한 달 안에 상위 20%</strong>로 도약할 수 있어요.`,
+      `지금 상태에서 개선 가능한 포인트가 <strong>3~4개</strong> 있어요. 로드맵 순서대로 하나씩 해결하면 <strong>70점대</strong>로 올라갈 수 있어요.`,
       `병목 지표를 먼저 잡으세요. 잘 되는 걸 더 잘 하려는 것보다 못 되는 걸 평균으로 올리는 게 점수 상승 효율이 훨씬 높아요.`
     ];
   } else if (total >= 40) {
@@ -3311,8 +3321,9 @@ function renderRankDiagnosis(members, totalSchedules, attendRate, lastActivityDa
   const broadLabel = broad;
 
   const TINFO = {
-    4:{label:'상위 10%', color:'#16a34a', bg:'#f0fdf4'},
-    3:{label:'상위 30%', color:'#22c55e', bg:'#f0fdf4'},
+    // RANK_TIERS = 노출순위를 3등분(상·중·하)한 각 그룹의 중앙값 — 백분위 컷이 아님
+    4:{label:'상위 그룹 수준', color:'#16a34a', bg:'#f0fdf4'},
+    3:{label:'중간 그룹 이상', color:'#22c55e', bg:'#f0fdf4'},
     2:{label:'중위',     color:'#f59e0b', bg:'#fffbeb'},
     1:{label:'하위',     color:'#ef4444', bg:'#fef2f2'},
   };
@@ -3323,20 +3334,20 @@ function renderRankDiagnosis(members, totalSchedules, attendRate, lastActivityDa
   const factors = [
     {name:'최근 활동 (최신성)', icon:'⏱️', w:0.40, val:lastActivityDays, unit:'일 전', skip:lastActivityDays<0,
      tier: lastActivityDays<0?0:tierRecency(lastActivityDays,T.rec),
-     refs:`상위10% ${T.rec[0]}일 · 상위30% ${T.rec[1]}일 · 하위 ${T.rec[2]}일`,
-     action:`지금 바로 일정·게시글을 올리세요. 당근 노출은 활동 최신성이 1순위예요(스코프내 상관 0.34). 🎯 블루오션: 당근 모임의 63%가 30일+ 방치(전국 실측) 상태라, 꾸준히 활동만 유지해도 대부분을 제치고 상위로 올라갑니다 — ${broadLabel} 상위10%는 ${T.rec[0]}일 이내 활동.`},
+     refs:`그룹 중앙값 — 상위 ${T.rec[0]}일 · 중간 ${T.rec[1]}일 · 하위 ${T.rec[2]}일`,
+     action:`지금 바로 일정·게시글을 올리세요. 당근 노출과 가장 관련 있는 건 활동 최신성이에요(같은 동네×카테고리 안 상관 약 0.22 — 약한 편이라 유일한 요인은 아니에요). 🎯 블루오션: 당근 모임의 63%가 30일+ 방치(전국 실측) 상태라, 꾸준히 활동만 유지해도 대부분을 제치고 상위로 올라갑니다 — ${broadLabel} 노출 상위 그룹(3등분 중 위) 중앙값은 ${T.rec[0]}일 이내 활동.`},
     {name:'누적 일정 횟수', icon:'📅', w:0.24, val:totalSchedules, unit:'회', skip:noSignal(T.sch),
      tier:tierHigh(totalSchedules,T.sch),
-     refs:`상위10% ${T.sch[0]}회 · 상위30% ${T.sch[1]}회 · 하위 ${T.sch[2]}회`,
-     action:`일정을 더 자주 여세요. ${broadLabel}는 상위10%가 일정 ${T.sch[0]}회 — 정기 일정이 노출의 핵심이에요.`},
+     refs:`그룹 중앙값 — 상위 ${T.sch[0]}회 · 중간 ${T.sch[1]}회 · 하위 ${T.sch[2]}회`,
+     action:`일정을 더 자주 여세요. ${broadLabel} 노출 상위 그룹 중앙값은 일정 ${T.sch[0]}회예요. 다만 일정 수와 노출의 관련은 약해요(상관 약 0.08).`},
     {name:'참여율', icon:'🙋', w:0.22, val:attendRate, unit:'%', skip:noSignal(T.att),
      tier:tierHigh(attendRate,T.att),
-     refs:`상위10% ${T.att[0]}% · 상위30% ${T.att[1]}% · 중위 ${T.att[2]}%`,
+     refs:`그룹 중앙값 — 상위 ${T.att[0]}% · 중간 ${T.att[1]}% · 하위 ${T.att[2]}%`,
      action:'실제 참여를 끌어올리세요 — 전날 리마인드 + 소수 확정 인원제로 노쇼를 줄이면 참여율이 올라가요.'},
     {name:'멤버 수', icon:'👥', w:0.22, val:members, unit:'명',
      tier:tierHigh(members,T.mem),
-     refs:`상위10% ${T.mem[0]}명 · 상위30% ${T.mem[1]}명 · 하위 ${T.mem[2]}명`,
-     action:`멤버는 활동의 결과예요. ${broadLabel} 상위10%는 ${T.mem[0]}명 — 위 항목(활동·일정·참여)을 살리면 자연 유입으로 함께 늘어나요.`},
+     refs:`그룹 중앙값 — 상위 ${T.mem[0]}명 · 중간 ${T.mem[1]}명 · 하위 ${T.mem[2]}명`,
+     action:`멤버는 활동의 결과예요. ${broadLabel} 노출 상위 그룹 중앙값은 ${T.mem[0]}명 — 위 항목(활동·일정·참여)을 살리면 자연 유입으로 함께 늘어나요.`},
   ];
 
   const active = factors.filter(f=>!f.skip);
@@ -3344,8 +3355,8 @@ function renderRankDiagnosis(members, totalSchedules, attendRate, lastActivityDa
   const score = active.reduce((s,f)=>s+f.tier*f.w,0)/wsum;  // 1~4
   if(window.MyRecord)MyRecord.setExposure(score);
   let g;
-  if (score>=3.5) g={label:'🏆 상위 10% 노출 경쟁력', color:'#16a34a', desc:'알고리즘이 적극 노출할 조건을 갖췄어요. 지금 페이스를 유지하세요.'};
-  else if (score>=2.7) g={label:'🥈 상위 30% 수준', color:'#22c55e', desc:'경쟁력은 있어요. 약한 항목 1~2개만 보강하면 상위권 진입이 가능해요.'};
+  if (score>=3.5) g={label:'🏆 상위 그룹 수준의 노출 경쟁력', color:'#16a34a', desc:'알고리즘이 적극 노출할 조건을 갖췄어요. 지금 페이스를 유지하세요.'};
+  else if (score>=2.7) g={label:'🥈 중간 그룹 이상', color:'#22c55e', desc:'경쟁력은 있어요. 약한 항목 1~2개만 보강하면 상위권 진입이 가능해요.'};
   else if (score>=1.8) g={label:'📌 중위권', color:'#f59e0b', desc:'노출이 제한적이에요. 아래 보강 포인트부터 실행하면 빠르게 올라가요.'};
   else g={label:'⚠️ 노출 부족', color:'#ef4444', desc:'지금은 거의 노출되지 않는 상태예요. 활동 살리기가 1순위예요.'};
 
@@ -3589,22 +3600,23 @@ function renderCategoryRank(total, catKr) {
 
   let pctile, pctDesc, pctColor, pctBg;
   if (total >= catAvg * 1.05) {
-    pctile='상위 5%'; pctColor='#22c55e'; pctBg='#f0fff4';
-    pctDesc=`전체 ${catKr} 모임 약 ${totalClubs.toLocaleString()}개 중 최상위권이에요! TOP500과 어깨를 나란히 해요.`;
+    // 백분위 분포 데이터가 없어서 '상위 N%' 대신 TOP500 평균과의 비교로만 표시
+    pctile='평균 이상'; pctColor='#22c55e'; pctBg='#f0fff4';
+    pctDesc=`${catKr} TOP500 평균 점수보다 높아요. TOP500과 어깨를 나란히 해요.`;
   } else if (total >= catAvg * 0.9) {
-    pctile='상위 10%'; pctColor='#3b82f6'; pctBg='#eff6ff';
-    pctDesc=`${catKr} 전체 모임 TOP 10% 수준이에요. 조금만 더 개선하면 최상위권으로 올라가요.`;
+    pctile='평균 근처'; pctColor='#3b82f6'; pctBg='#eff6ff';
+    pctDesc=`${catKr} TOP500 평균 점수 근처예요. 조금만 더 개선하면 평균을 넘어요.`;
   } else if (total >= catAvg * 0.75) {
-    pctile='상위 20%'; pctColor='#8b5cf6'; pctBg='#f5f3ff';
-    pctDesc=`${catKr} 활성 모임 중 상위 20% 수준이에요. 핵심 지표 한두 개만 개선하면 TOP 10%예요.`;
+    pctile='평균의 75%+'; pctColor='#8b5cf6'; pctBg='#f5f3ff';
+    pctDesc=`${catKr} TOP500 평균 점수의 75% 이상이에요. 핵심 지표 한두 개만 개선하면 평균 근처까지 올라가요.`;
   } else if (total >= 40) {
-    pctile='상위 35%'; pctColor='#f59e0b'; pctBg='#fffbeb';
-    pctDesc=`활성 모임 중 중상위권이에요. 게시글·일정 빈도를 높이면 상위 20%로 올라갈 수 있어요.`;
+    pctile='40점 이상'; pctColor='#f59e0b'; pctBg='#fffbeb';
+    pctDesc=`TOP500 평균과는 거리가 있어요. 게시글·일정 빈도를 높이면 점수가 올라가요.`;
   } else if (total >= 25) {
-    pctile='상위 50%'; pctColor='#f97316'; pctBg='#fff7ed';
-    pctDesc=`전체 기준 중위권이에요. 기본 활동 지표(일정·게시글)를 꾸준히 쌓으면 빠르게 올라가요.`;
+    pctile='25점 이상'; pctColor='#f97316'; pctBg='#fff7ed';
+    pctDesc=`아직 낮은 점수대예요. 기본 활동 지표(일정·게시글)를 꾸준히 쌓으면 빠르게 올라가요.`;
   } else {
-    pctile='하위 40%'; pctColor='#ef4444'; pctBg='#fff5f5';
+    pctile='25점 미만'; pctColor='#ef4444'; pctBg='#fff5f5';
     pctDesc=`개선이 필요한 구간이에요. 일정 등록과 게시글 작성부터 시작하면 점수가 바로 올라가요.`;
   }
 
@@ -3613,11 +3625,11 @@ function renderCategoryRank(total, catKr) {
 
   el.style.display='block';
   el.innerHTML=`
-    <h2>🏅 카테고리 내 순위 추정 <span style="font-size:0.75rem;color:#7d7d7d;font-weight:400;">${catKr}</span></h2>
+    <h2>🏅 카테고리 TOP500 평균과 비교 <span style="font-size:0.75rem;color:#7d7d7d;font-weight:400;">${catKr}</span></h2>
     <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;padding:14px 16px;background:${pctBg};border-radius:14px;border:1.5px solid ${pctColor}30;">
       <div style="text-align:center;flex-shrink:0;">
         <div style="font-size:1.5rem;font-weight:900;color:${pctColor};">${pctile}</div>
-        <div style="font-size:0.78rem;color:#888;margin-top:2px;">추정 순위</div>
+        <div style="font-size:0.78rem;color:#888;margin-top:2px;">TOP500 평균 대비</div>
       </div>
       <div style="flex:1;font-size:0.82rem;color:#444;line-height:1.7;">${pctDesc}</div>
     </div>
@@ -4164,9 +4176,9 @@ function renderAIDiag(total, scores) {
   // 등급 결정
   let emoji, gradeName, gradeDesc;
   if (total >= 88)      { emoji='🥕✨'; gradeName='황금당근 등급'; gradeDesc='알고리즘 최상위 — 당근 추천 AI가 적극 확산 중이에요'; }
-  else if (total >= 73) { emoji='🥕'; gradeName='당근 등급'; gradeDesc='상위 15% 경쟁력 — 꾸준히 유지하면 황금당근 달성해요'; }
-  else if (total >= 55) { emoji='🌿'; gradeName='성장 등급'; gradeDesc='상위 35% 수준 — 핵심 약점 하나만 고치면 도약해요'; }
-  else if (total >= 35) { emoji='🌱'; gradeName='새싹 등급'; gradeDesc='중위권 — 노출전략 개선으로 빠르게 올라갈 수 있어요'; }
+  else if (total >= 73) { emoji='🥕'; gradeName='당근 등급'; gradeDesc='73점 이상 — 꾸준히 유지하면 황금당근(88점) 달성해요'; }
+  else if (total >= 55) { emoji='🌿'; gradeName='성장 등급'; gradeDesc='55점 이상 — 핵심 약점 하나만 고치면 도약해요'; }
+  else if (total >= 35) { emoji='🌱'; gradeName='새싹 등급'; gradeDesc='35점 이상 — 노출전략 개선으로 빠르게 올라갈 수 있어요'; }
   else                   { emoji='🪴'; gradeName='씨앗 단계'; gradeDesc='당장 개선이 필요한 상태예요 — 로드맵을 따라가세요'; }
 
   document.getElementById('aiGradeEmoji').textContent = emoji;
@@ -4244,10 +4256,10 @@ function renderAlgoGauge(total) {
   if(window.MyRecord){try{MyRecord.note(total);}catch(e){}}
   // 게이지 바 채우기
   let fillPct, tierIdx, tierPctLabel;
-  if (total >= 75)      { fillPct = 85 + (total - 75) * 0.6; tierIdx = 3; tierPctLabel = '상위 10%'; }
-  else if (total >= 55) { fillPct = 55 + (total - 55) * 1.5; tierIdx = 2; tierPctLabel = '상위 25%'; }
-  else if (total >= 35) { fillPct = 28 + (total - 35) * 1.35; tierIdx = 1; tierPctLabel = '상위 50%'; }
-  else                   { fillPct = total * 0.8; tierIdx = 0; tierPctLabel = '하위 30%'; }
+  if (total >= 75)      { fillPct = 85 + (total - 75) * 0.6; tierIdx = 3; tierPctLabel = '4단계 · 75점+'; }
+  else if (total >= 55) { fillPct = 55 + (total - 55) * 1.5; tierIdx = 2; tierPctLabel = '3단계 · 55~74점'; }
+  else if (total >= 35) { fillPct = 28 + (total - 35) * 1.35; tierIdx = 1; tierPctLabel = '2단계 · 35~54점'; }
+  else                   { fillPct = total * 0.8; tierIdx = 0; tierPctLabel = '1단계 · 0~34점'; }
   fillPct = Math.min(100, Math.round(fillPct));
 
   const fillEl = document.getElementById('algoGaugeFill');

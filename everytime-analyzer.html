@@ -510,6 +510,7 @@
       </div>
       <div class="score-grade" id="scoreGrade">--</div>
     </div>
+    <div class="rule-of-thumb-note" style="margin-top:8px;font-size:0.74rem;color:#7a7a7a;line-height:1.6;word-break:keep-all;">ℹ️ 배점(조회·반응률·콘텐츠·운영, 요일·시간 점수 포함)은 경험칙(데이터 검증 전)이에요. 에브리타임 노출 데이터가 없어서 실제 홍보 효과와의 관계는 확인되지 않았어요.</div>
 
     <div class="sub-score-grid">
       <div class="sub-item">
@@ -566,13 +567,13 @@
   <!-- 🎯 알고리즘 노출 게이지 -->
   <div class="result-card" data-part="overview" id="e-gauge-card" style="display:none;">
     <h2>🎯 홍보 효과 예측</h2>
-    <div class="algo-gauge-ttl"><span>에브리타임 홍보게시판 효과 예측</span><span id="e-gauge-pct">—</span></div>
+    <div class="algo-gauge-ttl"><span>에브리타임 홍보 점수 단계 <small style="font-weight:400;color:#888;">(점수 구간 · 실제 백분위 아님)</small></span><span id="e-gauge-pct">—</span></div>
     <div class="algo-gauge-bar"><div class="algo-gauge-fill" id="e-gauge-fill"></div></div>
     <div class="algo-tiers">
-      <div class="algo-tier" id="e-at0">📉 하위 30%<br><small>즉시 개선 필요</small></div>
-      <div class="algo-tier" id="e-at1">📊 상위 50%<br><small>보통 수준</small></div>
-      <div class="algo-tier" id="e-at2">📈 상위 25%<br><small>효과적인 홍보</small></div>
-      <div class="algo-tier" id="e-at3">🏆 상위 10%<br><small>최적화 완료</small></div>
+      <div class="algo-tier" id="e-at0">📉 1단계 · 0~34점<br><small>즉시 개선 필요</small></div>
+      <div class="algo-tier" id="e-at1">📊 2단계 · 35~54점<br><small>보통 수준</small></div>
+      <div class="algo-tier" id="e-at2">📈 3단계 · 55~74점<br><small>효과적인 홍보</small></div>
+      <div class="algo-tier" id="e-at3">🏆 4단계 · 75점+<br><small>최적화 완료</small></div>
     </div>
   </div>
 
@@ -778,6 +779,11 @@
     // 업종 보너스
     var contestCat = (category === 'contest' || category === 'job');
     if (contestCat) score = Math.min(100, score + 5);
+
+    // 링크 CTR 보너스 — 등급·진단보다 먼저 반영해야 화면 점수·등급·진단 문구가 같은 점수를 씀
+    var ctrVal = (views > 0 && linkClicks > 0) ? linkClicks / views * 100 : 0;
+    if (ctrVal >= 5) score = Math.min(100, score + 3);
+    else if (ctrVal >= 2) score = Math.min(100, score + 1);
     score = Math.min(100, score);
 
     // ── 등급 ──
@@ -812,9 +818,6 @@
     // ── 핵심 지표 ──
     var reactRateStr = (views > 0) ? reactRate.toFixed(2) + '%' : '-';
     var ctrStr = (views > 0 && linkClicks > 0) ? (linkClicks / views * 100).toFixed(2) + '%' : '-';
-    var ctrVal = (views > 0 && linkClicks > 0) ? linkClicks / views * 100 : 0;
-    if (ctrVal >= 5) score = Math.min(100, score + 3);
-    else if (ctrVal >= 2) score = Math.min(100, score + 1);
     document.getElementById('metricsArea').innerHTML =
       '<div class="metric-grid">' +
       '<div class="metric-box"><div class="m-val">' + views.toLocaleString() + '</div><div class="m-label">평균 조회수</div></div>' +
@@ -1356,10 +1359,10 @@
   }
   function renderAIDiagGeneric(total,scores,labels,emojiId,nameId,scoreLineId,twId,tagsId,color,platform){
     var emoji,gradeName,gradeDesc;
-    if(total>=88){emoji='🏆✨';gradeName='최상위 등급';gradeDesc='홍보 효과 최고 — 상위 5% 수준이에요';}
-    else if(total>=73){emoji='🥇';gradeName='프리미엄 등급';gradeDesc='상위 15% 경쟁력 — 꾸준히 유지하면 최상위예요';}
-    else if(total>=55){emoji='🌿';gradeName='성장 등급';gradeDesc='상위 35% 수준 — 핵심 약점 하나 개선하면 도약해요';}
-    else if(total>=35){emoji='🌱';gradeName='새싹 등급';gradeDesc='중위권 — 전략적 개선으로 빠르게 올라갈 수 있어요';}
+    if(total>=88){emoji='🏆✨';gradeName='최상위 등급';gradeDesc='홍보 효과 최고 — 88점 이상 최상위 점수대예요';}
+    else if(total>=73){emoji='🥇';gradeName='프리미엄 등급';gradeDesc='73점 이상 — 꾸준히 유지하면 최상위예요';}
+    else if(total>=55){emoji='🌿';gradeName='성장 등급';gradeDesc='55점 이상 — 핵심 약점 하나 개선하면 도약해요';}
+    else if(total>=35){emoji='🌱';gradeName='새싹 등급';gradeDesc='35점 이상 — 전략적 개선으로 빠르게 올라갈 수 있어요';}
     else{emoji='🪴';gradeName='씨앗 단계';gradeDesc='개선이 필요한 상태예요';}
     var emojiEl=document.getElementById(emojiId),nameEl=document.getElementById(nameId),slEl=document.getElementById(scoreLineId);
     if(emojiEl)emojiEl.textContent=emoji;
@@ -1389,10 +1392,10 @@
   function renderAlgoGaugeGeneric(total,fillId,pctId,tierIds,activeClass){
   if(window.MyRecord){try{MyRecord.note(total);}catch(e){}}
     var fillPct,tierIdx,tierLabel;
-    if(total>=75){fillPct=85+(total-75)*0.6;tierIdx=3;tierLabel='상위 10%';}
-    else if(total>=55){fillPct=55+(total-55)*1.5;tierIdx=2;tierLabel='상위 25%';}
-    else if(total>=35){fillPct=28+(total-35)*1.35;tierIdx=1;tierLabel='상위 50%';}
-    else{fillPct=total*0.8;tierIdx=0;tierLabel='하위 30%';}
+    if(total>=75){fillPct=85+(total-75)*0.6;tierIdx=3;tierLabel='4단계 · 75점+';}
+    else if(total>=55){fillPct=55+(total-55)*1.5;tierIdx=2;tierLabel='3단계 · 55~74점';}
+    else if(total>=35){fillPct=28+(total-35)*1.35;tierIdx=1;tierLabel='2단계 · 35~54점';}
+    else{fillPct=total*0.8;tierIdx=0;tierLabel='1단계 · 0~34점';}
     fillPct=Math.min(100,Math.round(fillPct));
     var fEl=document.getElementById(fillId),pEl=document.getElementById(pctId);
     if(fEl){fEl.style.width='0%';setTimeout(function(){fEl.style.width=fillPct+'%';},100);}

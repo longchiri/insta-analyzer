@@ -142,8 +142,8 @@
       <div><label>가격 (원) <span class="hint">노출과 무관</span></label><input type="number" id="f-price" placeholder="예: 29000" min="0"/></div>
     </div>
     <div class="row">
-      <div><label>호스트 누적 후기 <span class="hint">🆕 강력 2위</span></label><input type="number" id="f-hrv" placeholder="예: 320" min="0"/></div>
-      <div><label>호스트 누적 찜 <span class="hint">🆕 강력 3위</span></label><input type="number" id="f-hwish" placeholder="예: 410" min="0"/></div>
+      <div><label>호스트 누적 후기 <span class="hint">참고용 · 노출 근거 불충분</span></label><input type="number" id="f-hrv" placeholder="예: 320" min="0"/></div>
+      <div><label>호스트 누적 찜 <span class="hint">참고용 · 노출 근거 불충분</span></label><input type="number" id="f-hwish" placeholder="예: 410" min="0"/></div>
     </div>
     <div class="row">
       <div><label>슈퍼호스트 여부</label>
@@ -173,7 +173,7 @@
     </div>
 
     <div class="card" data-grp="종합">
-      <h2>🏆 노출 종합 점수<span class="ftip-wrap"><span class="ftip-ico" onclick="fripTip(this)">ⓘ</span><span class="ftip">후기 노출력(55)+호스트 파워(30)+슈퍼호스트(10)+신규·꾸준함(5)을 합산한 0~100 점수예요. 실측 상관 가중치로 계산돼요.</span></span></h2>
+      <h2>🏆 노출 종합 점수<span class="ftip-wrap"><span class="ftip-ico" onclick="fripTip(this)">ⓘ</span><span class="ftip">후기 노출력(55)+호스트 파워(30)+슈퍼호스트(10)+신규·꾸준함(5)을 합산한 0~100 점수예요. 후기 노출력은 실측(3,912개) 후기수 백분위 기준이고, 나머지 배점(호스트 파워·슈퍼호스트·신규·꾸준함)은 경험칙(데이터 검증 전)이에요.</span></span></h2>
       <div class="gauge-wrap">
         <div class="gauge" id="f-gauge"><div class="gauge-in"><div class="gauge-sc" id="f-score">0</div><div class="gauge-lb" id="f-grade">—</div></div></div>
         <div class="mini" id="f-score-mini"></div>
@@ -202,7 +202,7 @@
     </div>
 
     <div class="card" data-grp="데이터">
-      <h2>🏅 호스트 파워 <span style="font-size:0.76rem;font-weight:400;color:#a98a7c;">누적 실적 = 신규 상품도 끌어올림</span><span class="ftip-wrap"><span class="ftip-ico" onclick="fripTip(this)">ⓘ</span><span class="ftip">호스트가 누적으로 쌓은 후기·찜이에요. 상관 -0.55·-0.42로, 검증된 호스트의 신규 상품은 노출 출발이 유리해요.</span></span></h2>
+      <h2>🏅 호스트 파워 <span style="font-size:0.76rem;font-weight:400;color:#a98a7c;">참고용 · 노출 근거 불충분</span><span class="ftip-wrap"><span class="ftip-ico" onclick="fripTip(this)">ⓘ</span><span class="ftip">호스트가 누적으로 쌓은 후기·찜이에요. 전체로 보면 노출과 연관이 있어 보이지만(-0.53·-0.40), 상품 자기 후기가 호스트 누적에 포함돼 생긴 착시예요. 후기 0개 상품끼리만 보면 오히려 누적 후기·찜이 많을수록 조금 아래(+0.32·+0.47)에 있었어요. 그래서 "검증된 호스트의 신상품이 유리하다"는 데이터로 확인되지 않았어요.</span></span></h2>
       <div class="note" id="f-hp-intro"></div>
       <div class="grid3" id="f-hp-tiers"></div>
       <div class="verdict" id="f-hp-gap" style="background:#fff2ec;border:1px solid #ffd4c2;color:#b03a18;"></div>
@@ -221,7 +221,7 @@
     <div class="card" data-grp="데이터">
       <h2>🎚️ 노출을 가르는 지렛대 <span style="font-size:0.76rem;font-weight:400;color:#a98a7c;">실측 상관</span></h2>
       <div id="f-levers"></div>
-      <div class="note" style="margin-top:12px;">💡 프립 노출은 <b>"후기 수"가 거의 결정적</b>이에요(카테고리 내 상관 <b>-0.909</b>). 그 다음이 <b>호스트 누적 후기</b>(-0.55)·<b>호스트 누적 찜</b>(-0.42) — 즉 <b>검증된 호스트의 신규 상품은 출발부터 유리</b>해요. <b>슈퍼호스트</b>도 보조(-0.22). 반면 <b>평점은 노출과 무관</b>(+0.10)이고 <b>가격·할인도 무관</b>(≈0)이라, 별점·가격보다 <b>후기 개수와 호스트 실적 누적</b>이 정답이에요.</div>
+      <div class="note" style="margin-top:12px;">💡 프립 노출은 <b>"후기 수"가 거의 결정적</b>이에요(카테고리 내 상관 <b>-0.909</b>). <b>호스트 누적 후기·찜</b>은 전체로는 연관이 보이지만(-0.53·-0.40) 상품 자기 후기가 섞인 착시라, 후기 0개 신상품끼리 보면 오히려 반대 방향이었어요 — <b>"호스트 실적이 신상품을 끌어올린다"는 근거 불충분</b>이에요. <b>슈퍼호스트</b>는 약한 보조(-0.22). <b>평점은 노출 요인이 아니에요</b>(카테고리 내 +0.24 — 후기가 적은 상품일수록 5.0점이 많아 생기는 착시). <b>가격·할인도 연관이 약해요</b>(0.2 미만). 별점·가격보다 <b>후기 개수</b>가 정답이에요.</div>
     </div>
 
     <div class="card" data-grp="전략">
@@ -244,9 +244,9 @@
       <div class="note" style="line-height:1.85;">
         🎯 <b>노출 순위를 만드는 것</b> (전국 3,912개 전수 실측)<br>
         1️⃣ <b>상품 후기 수</b> — 압도적 1순위(상관 -0.909). 과반(52%)이 후기 0개라, <b>초반 몇 개가 판을 가름</b>.<br>
-        2️⃣ <b>호스트 누적 실적</b> — 호스트의 누적 후기(-0.55)·찜(-0.42)이 신규 상품까지 끌어올림. 검증된 호스트가 유리.<br>
+        2️⃣ <b>호스트 누적 실적</b> — 근거 불충분. 전체 연관(-0.53·-0.40)은 상품 자기 후기가 섞인 착시이고, 후기 0개 신상품끼리 보면 오히려 반대였어요.<br>
         3️⃣ <b>슈퍼호스트</b> — 보조 신호(-0.22).<br>
-        🚫 <b>노출과 무관</b> — 평점(+0.10)·가격·할인(≈0)·호스트 상품수(0). 별점·가격 경쟁은 노출엔 도움 안 됨.<br>
+        🚫 <b>노출 요인 아님</b> — 평점(+0.24, 후기 적은 상품일수록 5.0점이라 생기는 착시)·가격·할인(0.2 미만)·호스트 상품수(≈0). 별점·가격 경쟁은 노출엔 도움 안 돼요.<br>
         🌊 <b>블루오션 구조</b> — 대부분 카테고리는 후기 <b>2~7개</b>만 넘겨도 상위 25%(모임·뷰티는 예외로 경쟁 치열).
       </div>
     </div>
@@ -271,6 +271,10 @@
 // 전국 3,912개 전수 실측 — 카테고리별 후기수 백분위 컷 + 후기0% 비율
 //  p75 = 상위 25% 진입 컷, p90 = 상위 10% 진입 컷, zero = 후기 0개 상품 비율(%)
 const FRIP_TIERS = {"공예DIY":{"p75":3,"p90":18,"zero":52},"문화예술":{"p75":7,"p90":28,"zero":51},"자기계발":{"p75":4,"p90":24,"zero":56},"모임":{"p75":135,"p90":867,"zero":40},"스포츠":{"p75":7,"p90":28,"zero":51},"아웃도어":{"p75":5,"p90":28,"zero":52},"심리상담":{"p75":5,"p90":40,"zero":53},"수상레포츠":{"p75":3,"p90":20,"zero":63},"피트니스":{"p75":2,"p90":19,"zero":63},"베이킹":{"p75":5,"p90":49,"zero":55},"국내여행":{"p75":3,"p90":26,"zero":63},"뷰티":{"p75":58,"p90":181,"zero":38},"음료":{"p75":7,"p90":45,"zero":55},"제주여행":{"p75":4,"p90":34,"zero":49},"요리":{"p75":2,"p90":42,"zero":60},"해외여행":{"p75":1,"p90":5,"zero":93},"_default":{"p75":6,"p90":49,"zero":52}};
+// 카테고리별 표본 수(2026-11-16 전수 3,912개). n<30이면 백분위 컷이 불안정해서 _default(전체)로 대체한다.
+//  예: 해외여행 n=14 → p75=1·p90=5로 기록돼 있지만, 표본이 너무 적어 의미 있는 컷이 아님.
+const FRIP_N = {"아웃도어":226,"피트니스":147,"스포츠":254,"수상레포츠":153,"문화예술":615,"베이킹":132,"요리":30,"음료":86,"공예DIY":800,"뷰티":95,"자기계발":541,"심리상담":218,"모임":420,"국내여행":101,"제주여행":80,"해외여행":14};
+const FRIP_MIN_N = 30;
 // 호스트 파워 — 전수 디테일 기준 [상위,중간,하위] 중앙값(누적 후기·찜)
 const HOST_TIERS = { hrv:[247,53,7], hwish:[351,117,19] };
 
@@ -304,8 +308,11 @@ function analyzeFrip(){
   const sup = document.getElementById('f-super').value === '1';
   const age = document.getElementById('f-age').value;        // new / mid / old
   const pname = (document.getElementById('f-name').value || '').trim();
-  const T = FRIP_TIERS[cat] || FRIP_TIERS['_default'];
+  const smallN = cat!=='_default' && FRIP_N[cat]!==undefined && FRIP_N[cat] < FRIP_MIN_N;
+  const T = (!smallN && FRIP_TIERS[cat]) || FRIP_TIERS['_default'];
   const catName = cat==='_default' ? '전체' : cat;
+  const tierName = smallN ? '전체' : catName; // 컷·0개 비율을 설명할 때 쓰는 기준 이름
+  const smallNote = smallN ? ' ⚠️ '+cat+' 카테고리는 수집 표본이 '+FRIP_N[cat]+'개뿐이라 카테고리 컷이 불안정해서, <b>전체 기준 컷</b>으로 계산했어요.' : '';
 
   const names = ['상위','중간','하위'];
   const colors = ['#16a34a','#d97706','#dc2626'];
@@ -327,7 +334,7 @@ function analyzeFrip(){
       '<div class="tc">'+cutSub[i]+'</div></div>';
   }
   document.getElementById('f-tiers').innerHTML = cells;
-  document.getElementById('f-tier-intro').innerHTML = '🌊 <b>'+catName+'</b> 카테고리는 <b>'+T.zero+'%가 후기 0개</b>예요(블루오션!). 그래서 후기 <b>'+T.p75.toLocaleString()+'개</b>만 넘겨도 상위 25%, <b>'+T.p90.toLocaleString()+'개</b>면 상위 10%예요. 당신의 후기 <b>'+rv.toLocaleString()+'개</b> 기준 위치를 표시했어요.';
+  document.getElementById('f-tier-intro').innerHTML = '🌊 <b>'+tierName+'</b> 카테고리는 <b>'+T.zero+'%가 후기 0개</b>예요(블루오션!). 그래서 후기 <b>'+T.p75.toLocaleString()+'개</b>만 넘겨도 상위 25%, <b>'+T.p90.toLocaleString()+'개</b>면 상위 10%예요. 당신의 후기 <b>'+rv.toLocaleString()+'개</b> 기준 위치를 표시했어요.'+smallNote;
 
   // 갭
   let gap;
@@ -358,26 +365,26 @@ function analyzeFrip(){
       '<div class="tc">누적찜 '+HOST_TIERS.hwish[i].toLocaleString()+'</div></div>';
   }
   document.getElementById('f-hp-tiers').innerHTML = hpCells;
-  document.getElementById('f-hp-intro').innerHTML = '🏅 호스트가 <b>누적으로 쌓은 후기·찜</b>이 신규 상품 노출까지 끌어올려요(상관 -0.55·-0.42). 내 호스트 실적(누적후기 <b>'+hrv.toLocaleString()+'</b>·누적찜 <b>'+hwish.toLocaleString()+'</b>) 기준 위치예요.';
+  document.getElementById('f-hp-intro').innerHTML = '🏅 <b>참고용</b> — 호스트 누적 후기·찜이 신규 상품 노출을 끌어올린다는 건 <b>데이터로 확인되지 않았어요</b>(후기 0개 상품끼리 보면 오히려 반대 방향). 프립 전체 호스트와 비교한 내 호스트 실적(누적후기 <b>'+hrv.toLocaleString()+'</b>·누적찜 <b>'+hwish.toLocaleString()+'</b>) 기준 위치예요.';
   let hpGap;
-  if(hpBest===0){ hpGap='✅ 호스트 파워 <b>상위</b>예요! 검증된 호스트라 신규 상품도 출발이 유리해요. 지금처럼 계속 실적을 쌓으세요.'; }
+  if(hpBest===0){ hpGap='✅ 호스트 실적 <b>상위</b>예요. 다만 이게 신상품 노출로 이어진다는 근거는 아직 없어요 — 신상품은 첫 후기를 빨리 받는 게 먼저예요.'; }
   else {
     const tgt = hpBest===2 ? 1 : 0;
     const tn = hpBest===2 ? '중간' : '상위';
     const needR = Math.max(0, HOST_TIERS.hrv[tgt]-hrv);
     const needW = Math.max(0, HOST_TIERS.hwish[tgt]-hwish);
-    hpGap='호스트 파워 <b>'+names[hpBest]+'</b>이에요. <b>'+tn+'</b>으로 가려면 누적후기 <b>+'+needR.toLocaleString()+'</b>·누적찜 <b>+'+needW.toLocaleString()+'</b> 더 쌓으면 돼요. (여러 상품을 꾸준히 운영할수록 빨라져요)';
+    hpGap='호스트 파워 <b>'+names[hpBest]+'</b>이에요. <b>'+tn+'</b>으로 가려면 누적후기 <b>+'+needR.toLocaleString()+'</b>·누적찜 <b>+'+needW.toLocaleString()+'</b> 더 쌓으면 돼요. (참고용 — 노출과의 관계는 확인 안 됨)';
   }
   document.getElementById('f-hp-gap').innerHTML = '🎯 '+hpGap;
 
   // 레버 바
   const levers = [
     {n:'상품 후기 수',  v:91, c:'#ff5a2c', d:'rho -0.909 · 압도적'},
-    {n:'호스트 누적후기',v:55, c:'#fb7a4a', d:'rho -0.55 · 강력'},
-    {n:'호스트 누적찜',  v:42, c:'#f59e0b', d:'rho -0.42 · 강력'},
+    {n:'호스트 누적후기',v:10, c:'#cbd5e1', d:'전체 -0.53이나 후기수 착시 · 근거 불충분'},
+    {n:'호스트 누적찜',  v:10, c:'#cbd5e1', d:'전체 -0.40이나 후기수 착시 · 근거 불충분'},
     {n:'슈퍼호스트',   v:22, c:'#fbbf24', d:'rho -0.22 · 보조'},
-    {n:'평점',         v:3,  c:'#cbd5e1', d:'rho +0.10 · 무관'},
-    {n:'가격·할인',    v:2,  c:'#cbd5e1', d:'rho ≈0 · 무관'},
+    {n:'평점',         v:3,  c:'#cbd5e1', d:'rho +0.24(후기 적을수록 5.0점인 착시) · 무관'},
+    {n:'가격·할인',    v:2,  c:'#cbd5e1', d:'|rho| 0.2 미만 · 무관'},
   ];
   document.getElementById('f-levers').innerHTML = levers.map(l=>
     '<div class="bar-wrap"><span class="bar-name">'+l.n+'</span>'+
@@ -389,11 +396,10 @@ function analyzeFrip(){
   // 액션
   const acts = [];
   acts.push('⭐ <b>후기 확보가 1순위</b> — 참여자에게 후기 요청(종료 후 알림·소정 혜택), 초기엔 지인 참여로 후기 시드 확보. 후기가 쌓일수록 노출이 선형으로 올라가요.');
-  if(rv < T.p75) acts.push('🌊 <b>지금이 블루오션</b> — '+catName+'은 '+T.zero+'%가 후기 0개예요. 후기 '+T.p75.toLocaleString()+'개만 넘기면 바로 상위 25%라, 초반에 후기 몇 개 몰아주는 게 가장 효율적인 투자예요.');
-  if(hpBest>0) acts.push('🏅 <b>호스트 실적 쌓기</b> — 누적 후기·찜이 신규 상품 노출까지 끌어올려요(상관 -0.55·-0.42). 여러 상품을 꾸준히 운영하며 호스트 단위 후기·찜을 누적하면 신상품도 출발이 유리해져요.');
-  else acts.push('🏅 <b>호스트 파워 상위</b> — 이미 검증된 호스트예요! 신규 상품을 올려도 출발이 유리하니 라인업을 넓혀보세요.');
+  if(rv < T.p75) acts.push('🌊 <b>지금이 블루오션</b> — '+tierName+'은 '+T.zero+'%가 후기 0개예요. 후기 '+T.p75.toLocaleString()+'개만 넘기면 바로 상위 25%라, 초반에 후기 몇 개 몰아주는 게 가장 효율적인 투자예요.');
+  acts.push('🏅 <b>호스트 실적은 참고만</b> — "호스트 누적 후기·찜이 신상품 노출을 끌어올린다"는 데이터로 확인되지 않았어요(후기 0개 상품끼리 보면 오히려 반대). 신상품도 결국 <b>그 상품의 첫 후기</b>부터 모으는 게 먼저예요.');
   if(!sup) acts.push('🥇 <b>슈퍼호스트 달성</b> — 노출 보조 신호(상관 -0.22)예요. 응답률·평점·개설 꾸준함을 관리해 등급을 올리면 후기 다음가는 플러스가 돼요.');
-  acts.push('⚠️ <b>평점·가격엔 매달리지 마세요</b> — 평점(rho +0.03)·가격·할인(≈0)은 노출과 무관해요. 별점 관리나 가격 경쟁보다 <b>후기 개수와 호스트 실적 누적</b>에 에너지를 쓰는 게 노출엔 훨씬 효율적이에요.');
+  acts.push('⚠️ <b>평점·가격엔 매달리지 마세요</b> — 평점(카테고리 내 +0.24 — 후기 적은 상품일수록 5.0점이라 생기는 착시)·가격·할인(0.2 미만)은 노출 요인으로 보이지 않아요. 별점 관리나 가격 경쟁보다 <b>후기 개수</b>에 에너지를 쓰는 게 노출엔 훨씬 효율적이에요.');
   acts.push('📅 꾸준한 개설로 "활발한 호스트" 신호를 유지하면 후기 누적 속도가 빨라져요.');
   document.getElementById('f-actions').innerHTML = acts.map(a=>'<div class="note" style="margin-bottom:9px;">'+a+'</div>').join('');
 
@@ -415,11 +421,12 @@ function analyzeFrip(){
     '<div class="mrow"><span>⭐ 후기 노출력</span><b>'+revScore+' / 55</b></div>'+
     '<div class="mrow"><span>🏅 호스트 파워</span><b>'+hpScore+' / 30</b></div>'+
     '<div class="mrow"><span>🥇 슈퍼호스트</span><b>'+supScore+' / 10</b></div>'+
-    '<div class="mrow"><span>📅 신규·꾸준함</span><b>'+freshScore+' / 5</b></div>';
+    '<div class="mrow"><span>📅 신규·꾸준함</span><b>'+freshScore+' / 5</b></div>'+
+    '<div style="font-size:0.72rem;color:#a98a7c;margin-top:6px;line-height:1.5;">ℹ️ 후기 노출력만 실측 백분위 기준이에요. 호스트 파워·슈퍼호스트·신규·꾸준함 배점은 경험칙(데이터 검증 전)이에요.</div>';
 
   // ── AI 종합 진단 (로봇 타자기 카드) ──
   let fEmoji, fDesc;
-  if(score>=80){ fEmoji='💫'; fDesc='노출 최상위 — 후기·호스트 파워가 탄탄해요'; }
+  if(score>=80){ fEmoji='💫'; fDesc='노출 최상위 — 후기가 탄탄해요'; }
   else if(score>=60){ fEmoji='🔥'; fDesc='상위권 — 조금만 더 쌓으면 카테고리 상단 고정이에요'; }
   else if(score>=40){ fEmoji='⭐'; fDesc='중위권 — 후기 개수만 올리면 빠르게 상승해요'; }
   else if(score>=20){ fEmoji='🌿'; fDesc='성장 단계 — 첫 후기 몇 개가 순위를 확 끌어올려요'; }
@@ -432,7 +439,7 @@ function analyzeFrip(){
   if(rv>=T.p75) ai += '후기 <b>'+rv.toLocaleString()+'개</b>로 이미 <b>상위 '+(myIdx===0?'10':'25')+'%</b> 노출권이라 출발이 좋아요. ';
   else if(rv>0) ai += '후기 <b>'+rv.toLocaleString()+'개</b>인데, 이 카테고리는 '+T.zero+'%가 후기 0개라 <b>'+Math.max(1,T.p75-rv)+'개만 더</b> 받으면 상위 25%예요. ';
   else ai += '아직 후기가 없지만 <b>과반('+T.zero+'%)이 후기 0개</b>라 좌절할 필요 없어요. <b>첫 후기 몇 개</b>가 순위를 확 끌어올려요. ';
-  ai += hpBest===0 ? '게다가 호스트 파워가 <b>상위</b>라 신규 상품도 유리하게 출발해요. ' : '호스트 누적 실적(후기·찜)을 더 쌓으면 신규 상품 노출도 같이 올라가요. ';
+  ai += '호스트 누적 실적(후기·찜)이 신상품 노출을 끌어올린다는 건 데이터로 확인되지 않아서 점수에는 경험칙으로만 넣었어요. ';
   ai += '별점·가격은 노출과 무관하니 거기 매달리지 말고, <b>후기 개수 확보</b>에 집중하세요.';
   typewriterEffect(document.getElementById('fAiTw'), ai, 14);
 
@@ -454,7 +461,7 @@ function analyzeFrip(){
     ghost = '⚠️ <b>방치 위험</b> — 등록 3개월+인데 후기가 0개예요. 노출이 바닥에 깔려요. 지인·체험단으로 <b>첫 후기 '+Math.max(1,T.p75)+'개</b>를 빠르게 받아 되살리세요. 안 되면 상세페이지(썸네일·제목)를 갈아엎고 재등록하는 것도 방법이에요.';
     document.getElementById('f-ghost').style.cssText='background:#fff5f5;border:1px solid #fca5a5;color:#b91c1c;';
   } else if(rv < T.p75){
-    ghost = '🌊 <b>블루오션 구간</b> — '+catName+'은 '+T.zero+'%가 후기 0개라 경쟁이 약해요. 지금 후기 몇 개만 쌓으면 바로 상위권으로 치고 올라갈 수 있어요. <b>방치만 안 하면</b> 기회가 큰 자리예요.';
+    ghost = '🌊 <b>블루오션 구간</b> — '+tierName+'은 '+T.zero+'%가 후기 0개라 경쟁이 약해요. 지금 후기 몇 개만 쌓으면 바로 상위권으로 치고 올라갈 수 있어요. <b>방치만 안 하면</b> 기회가 큰 자리예요.';
     document.getElementById('f-ghost').style.cssText='background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;';
   } else {
     ghost = '✅ <b>활성·경쟁력 있음</b> — 후기가 상위 컷을 넘겨 노출이 살아있어요. 지금 페이스로 후기·일정을 꾸준히 유지하면 자리를 지켜요.';
@@ -469,7 +476,7 @@ function analyzeFrip(){
   } else if(age==='mid'){
     boost = '⏳ <b>초기 성장 구간</b> (2주~3개월) — 아직 후기를 빠르게 쌓을 수 있는 시기예요. 매 회차 후기 요청을 루틴화하고, 다음 일정을 꾸준히 열어 "활발한 호스트" 신호를 유지하세요.';
   } else {
-    boost = '📅 <b>성숙 구간</b> (3개월+) — 신규 부스트는 끝났어요. 이제는 <b>후기 누적량</b>과 <b>호스트 실적</b>이 노출을 좌우해요. 후기가 정체됐다면 재참여 혜택·리마인드로 후기 유입을 다시 틔우세요.';
+    boost = '📅 <b>성숙 구간</b> (3개월+) — 신규 부스트는 끝났어요. 이제는 <b>후기 누적량</b>이 노출을 좌우해요. 후기가 정체됐다면 재참여 혜택·리마인드로 후기 유입을 다시 틔우세요.';
   }
   document.getElementById('f-boost').innerHTML = boost;
 
@@ -481,7 +488,7 @@ function analyzeFrip(){
   steps.push('<b>2주차 · 썸네일·상세페이지</b> — 첫 사진(클릭률 70% 좌우)과 제목 키워드를 점검·개선. 후기가 생겨도 클릭이 없으면 안 쌓여요.');
   steps.push('<b>3주차 · 슈퍼호스트 관리</b> — 문의 빠른 응답·평점·개설 꾸준함으로 등급 상승(보조 신호 -0.22).');
   if(need90>0 && rv>=T.p75) steps.push('<b>4주차 · 상위 10% 도전</b> — 후기 <b>+'+need90+'개</b> 더 쌓으면 상위 10%권(≥'+T.p90.toLocaleString()+'개).');
-  steps.push('<b>매주 · 일정 오픈</b> — 같은 요일에 다음 회차를 열어 "활발한 호스트" 신호와 호스트 누적 실적을 동시에 쌓으세요.');
+  steps.push('<b>매주 · 일정 오픈</b> — 같은 요일에 다음 회차를 열어 "활발한 호스트" 신호를 유지하고 회차마다 후기를 받아 두세요.');
   document.getElementById('f-roadmap').innerHTML = steps.map((s,i)=>
     '<div class="step"><div class="step-n">'+(i+1)+'</div><div class="step-b">'+s+'</div></div>').join('');
 

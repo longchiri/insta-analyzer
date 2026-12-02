@@ -1359,6 +1359,7 @@ function setPartFilter(part, btn) {
       <div class="score-grade" id="scoreGrade"></div>
       <div class="score-label" id="scoreLabel"></div>
     </div>
+    <div class="rule-of-thumb-note" style="margin-top:8px;font-size:0.74rem;color:#7a7a7a;line-height:1.6;word-break:keep-all;">ℹ️ 이 점수의 배점(참여·저장/공유·도달·꾸준함·보너스)은 공개 발언을 참고한 경험칙(데이터 검증 전)이에요. 인스타 노출 데이터를 수집하지 않아 실제 도달과의 관계는 확인되지 않았어요.</div>
     <div class="sub-score-grid" id="subScoreGrid"></div>
     <div id="statBars"></div>
   </div>
@@ -1382,29 +1383,29 @@ function setPartFilter(part, btn) {
   <div class="result-card" id="algoGaugeCard" data-part="overview">
     <h2>🎯 알고리즘 노출 예측</h2>
     <div class="algo-gauge-ttl">
-      <span>현재 인스타 알고리즘 상위 노출 예측</span>
+      <span>현재 인스타 점수 단계 <small style="font-weight:400;color:#888;">(점수 구간 · 실제 노출 백분위 아님)</small></span>
       <span id="algoGaugePct" style="color:#833ab4;font-weight:900;font-size:1rem;">—%</span>
     </div>
     <div class="algo-gauge-bar"><div class="algo-gauge-fill" id="algoGaugeFill"></div></div>
     <div class="algo-tiers">
       <div class="algo-tier" id="atier0">
         <div class="at-now">현재</div>
-        <div class="at-num">하위 30%</div>
+        <div class="at-num">1단계</div>
         <div class="at-lbl">초기 단계<br>0~34점</div>
       </div>
       <div class="algo-tier" id="atier1">
         <div class="at-now">현재</div>
-        <div class="at-num">상위 50%</div>
+        <div class="at-num">2단계</div>
         <div class="at-lbl">성장 단계<br>35~54점</div>
       </div>
       <div class="algo-tier" id="atier2">
         <div class="at-now">현재</div>
-        <div class="at-num">상위 25%</div>
+        <div class="at-num">3단계</div>
         <div class="at-lbl">탐색 탭 진입<br>55~74점</div>
       </div>
       <div class="algo-tier" id="atier3">
         <div class="at-now">현재</div>
-        <div class="at-num">상위 10%</div>
+        <div class="at-num">4단계</div>
         <div class="at-lbl">추천 알고리즘<br>75점+</div>
       </div>
     </div>
@@ -2776,9 +2777,9 @@ function typewriterEffect(el, text, speed) {
 function renderAIDiagInsta(total, erScore, ssScore, grScore, conScore) {
   let emoji, gradeName, gradeDesc;
   if (total >= 85)      { emoji='💫'; gradeName='인플루언서급';     gradeDesc='알고리즘 최상위 — Meta AI가 적극 확산 중이에요'; }
-  else if (total >= 70) { emoji='🔥'; gradeName='추천 계정';        gradeDesc='상위 15% — 탐색 탭 진입, 꾸준히 유지하면 인플루언서 도달해요'; }
-  else if (total >= 55) { emoji='⭐'; gradeName='탐색 탭 진입권';   gradeDesc='상위 35% — 핵심 약점 하나만 고치면 급상승해요'; }
-  else if (total >= 35) { emoji='🌿'; gradeName='성장 단계';        gradeDesc='중위권 — 릴스·저장율 개선으로 빠르게 올라갈 수 있어요'; }
+  else if (total >= 70) { emoji='🔥'; gradeName='추천 계정';        gradeDesc='70점 이상 — 탐색 탭 진입, 꾸준히 유지하면 인플루언서 도달해요'; }
+  else if (total >= 55) { emoji='⭐'; gradeName='탐색 탭 진입권';   gradeDesc='55점 이상 — 핵심 약점 하나만 고치면 급상승해요'; }
+  else if (total >= 35) { emoji='🌿'; gradeName='성장 단계';        gradeDesc='35점 이상 — 릴스·저장율 개선으로 빠르게 올라갈 수 있어요'; }
   else                   { emoji='🌱'; gradeName='초기 단계';        gradeDesc='지금부터 기초를 다지면 3개월 안에 확 달라져요'; }
 
   document.getElementById('aiGradeEmoji').textContent = emoji;
@@ -2926,10 +2927,10 @@ function renderInstaGhost(D) {
 function renderAlgoGaugeInsta(total) {
   if(window.MyRecord){try{MyRecord.note(total);}catch(e){}}
   let fillPct, tierIdx, tierPctLabel;
-  if (total >= 75)      { fillPct = 85 + (total - 75) * 0.6; tierIdx = 3; tierPctLabel = '상위 10%'; }
-  else if (total >= 55) { fillPct = 55 + (total - 55) * 1.5; tierIdx = 2; tierPctLabel = '상위 25%'; }
-  else if (total >= 35) { fillPct = 28 + (total - 35) * 1.35; tierIdx = 1; tierPctLabel = '상위 50%'; }
-  else                   { fillPct = total * 0.8; tierIdx = 0; tierPctLabel = '하위 30%'; }
+  if (total >= 75)      { fillPct = 85 + (total - 75) * 0.6; tierIdx = 3; tierPctLabel = '4단계 · 75점+'; }
+  else if (total >= 55) { fillPct = 55 + (total - 55) * 1.5; tierIdx = 2; tierPctLabel = '3단계 · 55~74점'; }
+  else if (total >= 35) { fillPct = 28 + (total - 35) * 1.35; tierIdx = 1; tierPctLabel = '2단계 · 35~54점'; }
+  else                   { fillPct = total * 0.8; tierIdx = 0; tierPctLabel = '1단계 · 0~34점'; }
   fillPct = Math.min(100, Math.round(fillPct));
 
   const fillEl = document.getElementById('algoGaugeFill');
@@ -3147,7 +3148,8 @@ function analyze() {
 
   // ④ 꾸준함·오리지널 (16점) — 업로드 빈도 + 오리지널 비율(리포스트 많으면 추천 제외)
   const conScore_post = wp >= 5 ? 10 : wp >= 3 ? 8 : wp >= 2 ? 5 : wp >= 1 ? 3 : 0;
-  const conScore_orig = origRatio >= 80 ? 6 : origRatio >= 60 ? 4 : origRatio >= 40 ? 2 : origRatio >= 0 ? 0 : 3; // 미입력(-1)=중립3
+  // 미입력(-1)은 '판단 불가' → 0점. (예전엔 중립 3점이라, 낮은 값을 정직하게 입력하면 미입력보다 점수가 낮아졌음)
+  const conScore_orig = origRatio >= 80 ? 6 : origRatio >= 60 ? 4 : origRatio >= 40 ? 2 : 0;
   const conScore = Math.min(conScore_post + conScore_orig, 16);
 
   // 카루셀 보너스 (저장·ER에 유리 — 2026 캐러셀 부활)
